@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 
 type Project = {
@@ -29,6 +28,28 @@ const projectPathImage = (filename: string) =>
 const projects: Project[] = [
   {
     id: '01',
+    name: 'SIDA Website',
+    category: 'FULL-STACK WEB PLATFORM',
+    status: 'IN DEVELOPMENT',
+    summary:
+      'A website for the Student Independent Designers and Artists club at Houghton University, connecting clients and campus departments with student creatives for commission opportunities.',
+    role: 'Club co-founder and website manager',
+    technologies: ['React', 'Vite','NestJS', 'Prisma', 'PostgreSQL', 'Tailwind CSS'],
+    engineeringFocus:
+      'A separated frontend and API, structured member and project data, and a commission-request workflow designed for future maintainability.',
+    designFocus:
+      'Making it easy to discover student work and submit commission requests while giving the club a maintainable platform for long-term use.',
+    challenge:
+      'Building a sustainable system with limited resources that can be handed off to future club leaders without requiring full understanding of every implementation detail.',
+    github: 'https://github.com/rileyvanheukelum/SIDA',
+    screenshot: {
+        src: projectPathImage('SIDA Landing Page.png'),
+        alt: 'Screenshot of the Student Independent Designers and Artists website landing page',
+        caption: 'The landing page of the Student Independent Designers and Artists website.',
+    },
+  },
+  {
+    id: '02',
     name: 'SecurePass',
     category: 'FULL-STACK APPLICATION',
     status: 'INTERNSHIP PROJECT',
@@ -44,47 +65,7 @@ const projects: Project[] = [
       'Architecting a secure system usign AES-256 encryption, hashing, and salting to protect sensitive data while allowing teams of users to share credentials with precise access control and auditability.',
   },
   {
-    id: '02',
-    name: 'SIDA Website',
-    category: 'FULL-STACK WEB PLATFORM',
-    status: 'IN DEVELOPMENT',
-    summary:
-      'A website for the Student Independent Designers and Artists club at Houghton University, connecting clients and campus departments with student creatives for commission opportunities.',
-    role: 'Club co-founder and website manager',
-    technologies: ['React', 'Vite','NestJS', 'Prisma', 'PostgreSQL', 'Tailwind CSS'],
-    engineeringFocus:
-      'A separated frontend and API, structured member and project data, and a commission-request workflow designed for future maintainability.',
-    designFocus:
-      'Making it easy to discover student work and submit commission requests while giving the club a maintainable platform for long-term use.',
-    challenge:
-      'Building a sustainable system with limited resources that can be handed off to future club leaders without requiring full understanding of every implementation detail.',
-    github: 'https://github.com/rileyvanheukelum/SIDA',
-  },
-  {
     id: '03',
-    name: 'Personal Portfolio',
-    category: 'RESPONSIVE WEB DESIGN',
-    status: 'LIVE PROJECT',
-    summary:
-      'A custom portfolio that combines software development, interface design, graphic design, and motion design in a cassette-futurist visual system.',
-    role: 'Designer and developer',
-    technologies: ['React', 'Vite', 'Tailwind CSS', 'Formspree'],
-    engineeringFocus:
-      'Reusable components, responsive layouts, custom SVG assets, client-side routing, and deployment through GitHub Pages.',
-    designFocus:
-      'A distinctive retro-computing interface built around custom rocker switches and buttons, layered artwork, CRT-inspired media frames, and responsive typography.',
-    challenge:
-      'Translating highly specific visual designs into a responsive interface without sacrificing usability, loading performance, or maintainability.',
-    github: 'https://github.com/rileyvanheukelum/DigitalPortfolio',
-    demo: 'https://www.rileyvanheukelum.com',
-    screenshot: {
-        src: projectPathImage('Portfolio Screenshot.png'),
-        alt: 'Screenshot of the Digital Portfolio website',
-        caption: 'The Digital Portfolio interface.',
-    },
-  },
-  {
-    id: '04',
     name: 'Fundamental Computer Skills Tutor',
     category: 'EDUCATIONAL WEB APPLICATION',
     status: 'SENIOR CAPSTONE',
@@ -106,7 +87,7 @@ const projects: Project[] = [
     },
   },
   {
-    id: '05',
+    id: '04',
     name: 'Web VR Path Prediction Research',
     category: 'WEB VR / RESEARCH',
     status: 'RESEARCH PROJECT',
@@ -125,6 +106,29 @@ const projects: Project[] = [
         src: projectPathImage('VR App Screenshot.png'),
         alt: 'Screenshot of the web VR path prediction website',
         caption: 'The web VR path prediction website interface.',
+    },
+  },
+  {
+    id: '05',
+    name: 'Personal Portfolio',
+    category: 'RESPONSIVE WEB DESIGN',
+    status: 'LIVE PROJECT',
+    summary:
+      'A custom portfolio that combines software development, interface design, graphic design, and motion design in a cassette-futurist visual system.',
+    role: 'Designer and developer',
+    technologies: ['React', 'Vite', 'Tailwind CSS', 'Formspree'],
+    engineeringFocus:
+      'Reusable components, responsive layouts, custom SVG assets, client-side routing, and deployment through GitHub Pages.',
+    designFocus:
+      'A distinctive retro-computing interface built around custom rocker switches and buttons, layered artwork, CRT-inspired media frames, and responsive typography.',
+    challenge:
+      'Translating highly specific visual designs into a responsive interface without sacrificing usability, loading performance, or maintainability.',
+    github: 'https://github.com/rileyvanheukelum/DigitalPortfolio',
+    demo: 'https://www.rileyvanheukelum.com',
+    screenshot: {
+        src: projectPathImage('Portfolio Screenshot.png'),
+        alt: 'Screenshot of the Digital Portfolio website',
+        caption: 'The Digital Portfolio interface.',
     },
   },
 ]
