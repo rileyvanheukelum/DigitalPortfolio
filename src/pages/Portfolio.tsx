@@ -32,7 +32,7 @@ type Project = {
 const motionProjects: Project[] = [
   {
     title: 'Pinesbarrow Stopmotion Countdown',
-    description: 'A countdown animation that focused on leveraging scanned graphics, textures, and effects to create a stop-motion aesthetic. Accepted into the the Houghton University 36th Annual Juried Student Exhibition.',
+    description: 'A countdown animation that focused on leveraging scanned graphics, textures, and effects to create a stop-motion aesthetic. Accepted into the Houghton University 36th Annual Juried Student Exhibition.',
     media: projectPathFullVideo('Pinesbarrow Countdown_Full.mp4'),
     preview: projectPathPreviewVideo('Pinesbarrow Countdown_Preview.mp4'),
     type: 'video',
@@ -67,15 +67,6 @@ const motionProjects: Project[] = [
     thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/NES Controller Advertisement.jpg`,
     blurBackground: true,
   },
-  // {
-  //   title: 'Spotify Logo Animation',
-  //   description: 'A 3D animation of the Spotify Logo that could be used for promotional advertisements.',
-  //   media: projectPathFullVideo('Spotify Logo Animation_Full.mp4'),
-  //   preview: projectPathPreviewVideo('Spotify Logo Animation_Preview.mp4'),
-  //   type: 'video',
-  //   alt: 'Spotify Logo Animation',
-  //   thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Spotify Logo Animation.jpg`,
-  // },
   {
     title: 'Windows 95 Styled Animated Joke',
     description: 'An animated question-response joke inspired by retro Windows 95 computer boot up sequences and OS interfaces.',
@@ -95,16 +86,7 @@ const motionProjects: Project[] = [
     alt: 'Exposure Balance Explainer',
     thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Exposure Balance.jpg`,
   },
-  // {
-  //   title: 'Hevel Explainer Animation',
-  //   description: 'A research-based animated explainer exploring the Hebrew word "Hevel" and its meaning in the book of Ecclesiastes.',
-  //   media: projectPathFullVideo('Hevel_Full.mp4'),
-  //   preview: projectPathPreviewVideo('Hevel_Preview.mp4'),
-  //   type: 'video',
-  //   alt: 'Hevel Explainer Animation',
-  //   thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Hevel.jpg`,
-  // },
-    {
+  {
     title: 'Exposure Triangle Title Card',
     description: 'An introductory title card created for a video project focused on explaining the exposure triangle in photography.',
     media: projectPathFullVideo('Exposure Triangle_Full.mp4'),
@@ -115,7 +97,7 @@ const motionProjects: Project[] = [
   },
   {
     title: 'Camera Setup Title Card',
-    description: 'An introductory title card created for a video project focused on explaining how to set up a Sony A660 camera for video shooting. This graphic was designed with an alpha chanel to transition between video footage.',
+    description: 'An introductory title card created for a video project focused on explaining how to set up a Sony A660 camera for video shooting. This graphic was designed with an alpha chaNnel to transition between video footage.',
     media: projectPathFullVideo('Camera Explainer Transition_Full.mp4'),
     preview: projectPathPreviewVideo('Camera Explainer Transition_Preview.mp4'),
     type: 'video',
@@ -139,25 +121,41 @@ const motionProjects: Project[] = [
   //   type: 'video',
   //   alt: 'Lower Thirds Dragon',
   //   thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Lower Thirds.jpg`,
-  // },
-  // {
-  //   title: 'Skinamarink Review',
-  //   description: 'A short video review of the experimental indie horror film Skinamarink that focused on creating a VHS and CRt aesthetic to match the film\'s style and tone.',
-  //   media: projectPathFullVideo('Skinamarink Review_Full.mp4'),
-  //   preview: projectPathPreviewVideo('Skinamarink Review_Preview.mp4'),
-  //   type: 'video',
-  //   alt: 'Motion graphics project',
-  //   thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Skinamarink Review.jpg`,
-  // },
+  // }
 ]
 
 const designProjects: Project[] = [
-    {
+  {
+    title: 'Ray-Ban Meta Glasses Advertisement',
+    description: 'A fake advertisement for Meta-Ray Ban AI glasses, critiquing the threat to privacy that they represent. This project was creating in Photoshop in collaboration with James Adenuga.',
+    media: projectPathImage('MetaRayban.jpg'),
+    type: 'image',
+    alt: 'Ray-Ban Meta Glasses Advertisement',
+    blurBackground: true,
+  },
+  {
+    title: 'Paranoia',
+    description: 'A digital illustration exploring the feeling of paranoia. Created in Photoshop by compositing several photographic and illustrative elements and layering adjustment and texture layers to create a surreal, uneasy aesthetic.',
+    media: projectPathImage('Paranoia.jpg'),
+    type: 'image',
+    alt: 'Paranoia',
+    blurBackground: true,
+  },
+  {
+    title: 'The Aperture',
+    description: 'A digital illustration of a shattered night sky and an exaggerated aurora borealis. Composited in Photoshop using self photographed and sourced elements and layered adjustements layers to create an abstract, dream-like setting.',
+    media: projectPathImage('The Aperture.jpg'),
+    type: 'image',
+    alt: 'The Aperture',
+    blurBackground: true,
+  },
+  {
     title: 'Stained Glass Warlock',
     description: 'A geometric stained glass style illustration of a warlock character designed using Adobe Photoshop.',
     media: projectPathImage('Stained Glass Warlock.jpg'),
     type: 'image',
     alt: 'Stained Glass Warlock',
+    blurBackground: true,
   },
   {
     title: 'Polaroid Illustration',
@@ -165,28 +163,8 @@ const designProjects: Project[] = [
     media: projectPathImage('Polaroid Illustration.png'),
     type: 'image',
     alt: 'Polaroid Illustration',
+    blurBackground: true,
   },
-  // {
-  //   title: 'AEE Warning Poster 1',
-  //   description: 'A poster graphic designed as a set featuring an NES controller modeled from reference and styled with toon shaders as an analog horror inspired warning poster that mixed 3D and 2D elements.',
-  //   media: projectPathImage('AAE Warning 1.jpg'),
-  //   type: 'image',
-  //   alt: 'AEE Warning Poster 1',
-  // },
-  // {
-  //   title: 'AEE Warning Poster 2',
-  //   description: 'A poster graphic designed as a set featuring a kitchen pan modeled from reference and styled with toon shaders as an analog horror inspired warning poster that mixed 3D and 2D elements.',
-  //   media: projectPathImage('AAE Warning 2.jpg'),
-  //   type: 'image',
-  //   alt: 'AEE Warning Poster 2',
-  // },
-  // {
-  //   title: 'AEE Warning Poster 3',
-  //   description: 'A poster graphic designed as a set featuring an office desk modeled from reference and styled with toon shaders as an analog horror inspired warning poster that mixed 3D and 2D elements.',
-  //   media: projectPathImage('AAE Warning 3.jpg'),
-  //   type: 'image',
-  //   alt: 'AEE Warning Poster 3',
-  // },
   {
     title: 'AEE Warning Posters',
     description:
@@ -194,6 +172,7 @@ const designProjects: Project[] = [
     media: projectPathImage('AAE Warning 1.jpg'),
     type: 'image',
     alt: 'AEE Warning Poster 1 featuring an NES controller',
+    blurBackground: true,
     additionalMedia: [
       {
         media: projectPathImage('AAE Warning 2.jpg'),
@@ -207,13 +186,14 @@ const designProjects: Project[] = [
       },
     ],
   },
-  {
-    title: 'Chess Club Poster',
-    description: 'A poster graphic designed using Affinity Designer and Affinity Publisher to gather interest to start a new chess club at Houghton University.',
-    media: projectPathImage('Chess Club Poster.png'),
-    type: 'image',
-    alt: 'Chess Club Poster',
-  },
+  // {
+  //   title: 'Chess Club Poster',
+  //   description: 'A poster graphic designed using Affinity Designer and Affinity Publisher to gather interest to start a new chess club at Houghton University.',
+  //   media: projectPathImage('Chess Club Poster.png'),
+  //   type: 'image',
+  //   alt: 'Chess Club Poster',
+  //   blurBackground: true,
+  // },
 ]
 
 const sketchbookProjects: Project[] = [
@@ -223,6 +203,7 @@ const sketchbookProjects: Project[] = [
     media: projectPathImage('Cemetery Statue.jpeg'),
     type: 'image',
     alt: 'Cemetery Statue Sketch',
+    blurBackground: true,
   },
   {
     title: 'Oppenheimer',
@@ -230,6 +211,7 @@ const sketchbookProjects: Project[] = [
     media: projectPathImage('Oppenheimer.jpeg'),
     type: 'image',
     alt: 'Oppenheimer Sketch',
+    blurBackground: true,
   },
   {
     title: 'The Grabber',
@@ -237,6 +219,7 @@ const sketchbookProjects: Project[] = [
     media: projectPathImage('The Grabber.jpeg'),
     type: 'image',
     alt: 'The Grabber Sketch',
+    blurBackground: true,
   },
   {
     title: 'Man in Suit',
@@ -244,6 +227,7 @@ const sketchbookProjects: Project[] = [
     media: projectPathImage('Man in Suit.jpeg'),
     type: 'image',
     alt: 'Man in Suit Sketch',
+    blurBackground: true,
   },
   {
     title: 'Woman in Dress',
@@ -251,6 +235,7 @@ const sketchbookProjects: Project[] = [
     media: projectPathImage('Woman in Dress.jpeg'),
     type: 'image',
     alt: 'Woman in Dress Sketch',
+    blurBackground: true,
   },
   {
     title: 'Chef Slowik',
@@ -258,6 +243,7 @@ const sketchbookProjects: Project[] = [
     media: projectPathImage('Chef Slowik.jpeg'),
     type: 'image',
     alt: 'Chef Slowik Sketch',
+    blurBackground: true,
   },
   {
     title: 'Portrait of a Woman',
@@ -265,13 +251,15 @@ const sketchbookProjects: Project[] = [
     media: projectPathImage('Woman Portrait.jpeg'),
     type: 'image',
     alt: 'Portrait of a Woman Sketch',
+    blurBackground: true,
   },
     {
     title: 'Hands',
-    description: 'Two sketches of hands drawn from life, one in a relaxed semi-open pose and the other in mid-snap.',
+    description: 'Two sketches of hands drawn from life, one in a relaxed semi-open pose and the other in mid-snap. Drawn to practice 3D form, shading, and hand anatomy.',
     media: projectPathImage('Hands.jpeg'),
     type: 'image',
     alt: 'Hands Sketch',
+    blurBackground: true,
   },
   {
     title: 'Pinstripe Suit',
@@ -279,6 +267,7 @@ const sketchbookProjects: Project[] = [
     media: projectPathImage('Pinstripe Suit.jpeg'),
     type: 'image',
     alt: 'Pinstripe Suit Sketch',
+    blurBackground: true,
   }
 ]
 

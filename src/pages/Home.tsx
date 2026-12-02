@@ -4,7 +4,7 @@ import DemoReelMonitor from '../components/ui/DemoReelMonitor'
 function Home() {
   const [showIntro, setShowIntro] = useState(true)
   const [showLightbox, setShowLightbox] = useState(false)
-  const [isPlaying, setIsPlaying] = useState(false)
+  const [isPlaying] = useState(false)
   const [introLoaded, setIntroLoaded] = useState(false)
 
   const videoRef = useRef<HTMLVideoElement>(null)

@@ -229,7 +229,7 @@ function PortfolioCRT({
           <div className="relative h-full w-full overflow-hidden bg-[#241b18]">
 
             {/* Optional blurred background */}
-            {hasBooted && !isBooting && blurBackground && thumbnail && (
+            {hasBooted && !isBooting && blurBackground && (
               <div
                 aria-hidden="true"
                 className="
@@ -238,14 +238,14 @@ function PortfolioCRT({
                 "
               >
                 <img
-                  src={thumbnail}
+                  src={type === 'image' ? media : thumbnail}
                   alt=""
                   loading="eager"
                   decoding="async"
                   className="
                     absolute inset-0 h-full w-full
-                    scale-125 object-cover object-center
-                    blur-sm opacity-90
+                    scale-100 object-cover object-center
+                    blur-md opacity-90
                   "
                 />
               </div>
@@ -294,7 +294,7 @@ function PortfolioCRT({
                   />
 
                   {/* Blurred video layer for selected projects */}
-                  {blurBackground && (
+                  {blurBackground && thumbnail && (
                     <video
                       ref={backgroundVideoRef}
                       src={preview ?? media}
