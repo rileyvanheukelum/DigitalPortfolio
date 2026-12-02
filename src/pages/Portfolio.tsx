@@ -199,7 +199,7 @@ const designProjects: Project[] = [
 const sketchbookProjects: Project[] = [
   {
     title: 'Cemetery Statue',
-    description: 'A pencil sketch of a gravestone statue found at Saint Bonaventure Cemetery in Savannah Georgia.',
+    description: 'A pencil sketch of a gravestone statue found at Saint Bonaventure Cemetery in Savannah Georgia. Sketched from reference to practice shading, cloth deformation, and human posing.',
     media: projectPathImage('Cemetery Statue.jpeg'),
     type: 'image',
     alt: 'Cemetery Statue Sketch',
@@ -207,7 +207,7 @@ const sketchbookProjects: Project[] = [
   },
   {
     title: 'Oppenheimer',
-    description: 'A portrait sketch of Cillian Murphy as J. Robert Oppenheimer from the movie Oppenheimer by Christopher Nolan.',
+    description: 'A portrait sketch of Cillian Murphy as J. Robert Oppenheimer from the movie Oppenheimer by Christopher Nolan. Sketched from reference to practice shading, 3D form, and human facial anatomy.',
     media: projectPathImage('Oppenheimer.jpeg'),
     type: 'image',
     alt: 'Oppenheimer Sketch',
@@ -215,7 +215,7 @@ const sketchbookProjects: Project[] = [
   },
   {
     title: 'The Grabber',
-    description: 'A portrait sketch of Ethan Hawke wearing a mask as The Grabber from the movie The Black Phone.',
+    description: 'A portrait sketch of Ethan Hawke wearing a mask as The Grabber from the movie The Black Phone. Sketched from reference to practice shading, perspective, and 3D form.',
     media: projectPathImage('The Grabber.jpeg'),
     type: 'image',
     alt: 'The Grabber Sketch',
@@ -223,7 +223,7 @@ const sketchbookProjects: Project[] = [
   },
   {
     title: 'Man in Suit',
-    description: 'A sketch drawing of a man posing in a suit and fedora.',
+    description: 'A sketch drawing of a man posing in a suit and fedora. Sketched from reference to practice shading and human figure posing.',
     media: projectPathImage('Man in Suit.jpeg'),
     type: 'image',
     alt: 'Man in Suit Sketch',
@@ -231,7 +231,7 @@ const sketchbookProjects: Project[] = [
   },
   {
     title: 'Woman in Dress',
-    description: 'A sketch drawing of a woman posing in a flowing dress.',
+    description: 'A sketch drawing of a woman posing in a flowing dress. Sketched from reference to practice cloth deformation, shading, human figure posing',
     media: projectPathImage('Woman in Dress.jpeg'),
     type: 'image',
     alt: 'Woman in Dress Sketch',
@@ -239,7 +239,7 @@ const sketchbookProjects: Project[] = [
   },
   {
     title: 'Chef Slowik',
-    description: 'A portrait sketch of Ralph Fiennes as Chef Julian Slowik from the movie The Menu.',
+    description: 'A portrait sketch of Ralph Fiennes as Chef Julian Slowik from the movie The Menu. Sketched from reference to practice shading, 3D form, and human facial anatomy.',
     media: projectPathImage('Chef Slowik.jpeg'),
     type: 'image',
     alt: 'Chef Slowik Sketch',
@@ -247,7 +247,7 @@ const sketchbookProjects: Project[] = [
   },
   {
     title: 'Portrait of a Woman',
-    description: 'A portrait sketch of an old studio photograph of a young woman with dark, curled hair and a white dress.',
+    description: 'A portrait sketch of an old studio photograph of a young woman with dark, curled hair and a white dress. Sketched from reference to practice shading, 3D form, and human facial anatomy.',
     media: projectPathImage('Woman Portrait.jpeg'),
     type: 'image',
     alt: 'Portrait of a Woman Sketch',
@@ -255,7 +255,7 @@ const sketchbookProjects: Project[] = [
   },
     {
     title: 'Hands',
-    description: 'Two sketches of hands drawn from life, one in a relaxed semi-open pose and the other in mid-snap. Drawn to practice 3D form, shading, and hand anatomy.',
+    description: 'Two sketches of hands drawn from life, one in a relaxed semi-open pose and the other in mid-snap. Used to practice 3D form, shading, and hand anatomy.',
     media: projectPathImage('Hands.jpeg'),
     type: 'image',
     alt: 'Hands Sketch',
@@ -263,7 +263,7 @@ const sketchbookProjects: Project[] = [
   },
   {
     title: 'Pinstripe Suit',
-    description: 'A sketch of a man in a pinstripe suit.',
+    description: 'A sketch of a man in a pinstripe suit. Sketched from reference to practice texture, 3D form, and human figure posing.',
     media: projectPathImage('Pinstripe Suit.jpeg'),
     type: 'image',
     alt: 'Pinstripe Suit Sketch',
