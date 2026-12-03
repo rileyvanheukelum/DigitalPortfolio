@@ -143,7 +143,7 @@ const designProjects: Project[] = [
   },
   {
     title: 'The Aperture',
-    description: 'A digital illustration of a shattered night sky and an exaggerated aurora borealis. Composited in Photoshop using self photographed and sourced elements and layered adjustements layers to create an abstract, dream-like setting.',
+    description: 'A digital illustration of a shattered night sky and an exaggerated aurora borealis. Composited in Photoshop using self photographed and sourced elements and layered adjustment layers to create an abstract, dream-like setting.',
     media: projectPathImage('The Aperture.jpg'),
     type: 'image',
     alt: 'The Aperture',
