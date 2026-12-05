@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import ProjectLightbox from '../components/ui/ProjectLightbox'
-
 import PortfolioCRT from '../components/ui/PortfolioCRT'
+import type { ProcessPageContent } from '../components/ui/ProjectProcessPage'
 
 const projectPathFullVideo = (filename: string) =>
   `${import.meta.env.BASE_URL}media/videos/full/${encodeURIComponent(filename)}`
@@ -27,6 +27,7 @@ type Project = {
   thumbnail?: string
   blurBackground?: boolean
   additionalMedia?: ProjectMedia[]
+  processPage?: ProcessPageContent
 }
 
 const motionProjects: Project[] = [
@@ -37,7 +38,35 @@ const motionProjects: Project[] = [
     preview: projectPathPreviewVideo('Pinesbarrow Countdown_Preview.mp4'),
     type: 'video',
     alt: 'Pinesbarrow Stopmotion Countdown',
-    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Pinesbarrow Countdown.jpg`
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Pinesbarrow Countdown.jpg`,
+
+    processPage: {
+      leadImage: `${import.meta.env.BASE_URL}media/thumbnails/Pinesbarrow Countdown.jpg`,
+      leadImageAlt: 'Pinesbarrow Stopmotion Countdown final project',
+
+      section1: {
+        heading: 'Initial Concept & Direction',
+        text: 'Add 2–3 sentences discussing your initial brainstorming, project goals, and the conceptual or technical challenge you wanted to address.',
+        // image: projectPathImage('Pinesbarrow Process 01.jpg'),
+        // imageAlt: 'Initial sketches or visual planning',
+      },
+
+      section2: {
+        heading: 'Creative Decisions & Development',
+        text: 'Add 2–3 sentences describing a significant creative decision that changed or refined the direction of the project.',
+        // image: projectPathImage('Pinesbarrow Process 02.jpg'),
+        // imageAlt: 'A development-stage image showing the creative decision',
+      },
+
+      wrapUp: 'Add one concluding sentence describing the completed project and the outcome of your creative process.',
+
+      finalImages: [
+        // {
+        //   src: projectPathImage('Pinesbarrow Final Still 01.jpg'),
+        //   alt: 'A still from the completed countdown animation',
+        // },
+      ],
+    },
   },
   {
     title: 'Bloodbarrow Trailer',
@@ -47,15 +76,34 @@ const motionProjects: Project[] = [
     type: 'video',
     alt: 'Bloodbarrow Trailer',
     thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Bloodbarrow Trailer.jpg`,
-  },
-  {
-    title: 'Ainulindale',
-    description: 'A brief animated recounting of the creation of the world from J.R.R. Tolkien\'s The Silmarillion. Winner of the Ben Frank and Jean Moss Award for artistic excellence in the Houghton University 36th Annual Juried Student Exhibition.',
-    media: projectPathFullVideo('Ainulindale Explainer Video_Full.mp4'),
-    preview: projectPathPreviewVideo('Ainulindale Explainer Video_Preview.mp4'),
-    type: 'video',
-    alt: 'Ainulindale',
-    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Ainulindale Explainer Video.jpg`,
+
+    processPage: {
+      leadImage: `${import.meta.env.BASE_URL}media/thumbnails/Bloodbarrow Trailer.jpg`,
+      leadImageAlt: 'Bloodbarrow Trailer final project',
+
+      section1: {
+        heading: 'Initial Concept & Direction',
+        text: 'Add 2–3 sentences discussing your initial brainstorming, project goals, and the conceptual or technical challenge you wanted to address.',
+        // image: projectPathImage('Pinesbarrow Process 01.jpg'),
+        // imageAlt: 'Initial sketches or visual planning',
+      },
+
+      section2: {
+        heading: 'Creative Decisions & Development',
+        text: 'Add 2–3 sentences describing a significant creative decision that changed or refined the direction of the project.',
+        // image: projectPathImage('Pinesbarrow Process 02.jpg'),
+        // imageAlt: 'A development-stage image showing the creative decision',
+      },
+
+      wrapUp: 'Add one concluding sentence describing the completed project and the outcome of your creative process.',
+
+      finalImages: [
+        // {
+        //   src: projectPathImage('Pinesbarrow Final Still 01.jpg'),
+        //   alt: 'A still from the completed countdown animation',
+        // },
+      ],
+    },
   },
   {
     title: 'NES Controller Advertisement',
@@ -66,6 +114,15 @@ const motionProjects: Project[] = [
     alt: 'NES Controller Advertisement',
     thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/NES Controller Advertisement.jpg`,
     blurBackground: true,
+  },
+  {
+    title: 'Ainulindale',
+    description: 'A brief animated recounting of the creation of the world from J.R.R. Tolkien\'s The Silmarillion. Winner of the Ben Frank and Jean Moss Award for artistic excellence in the Houghton University 36th Annual Juried Student Exhibition.',
+    media: projectPathFullVideo('Ainulindale Explainer Video_Full.mp4'),
+    preview: projectPathPreviewVideo('Ainulindale Explainer Video_Preview.mp4'),
+    type: 'video',
+    alt: 'Ainulindale',
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Ainulindale Explainer Video.jpg`,
   },
   {
     title: 'Windows 95 Styled Animated Joke',
@@ -95,15 +152,15 @@ const motionProjects: Project[] = [
     alt: 'Exposure Triangle Title Card',
     thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Exposure Triangle.jpg`,
   },
-  {
-    title: 'Camera Setup Title Card',
-    description: 'An introductory title card created for a video project focused on explaining how to set up a Sony A660 camera for video shooting. This graphic was designed with an alpha chaNnel to transition between video footage.',
-    media: projectPathFullVideo('Camera Explainer Transition_Full.mp4'),
-    preview: projectPathPreviewVideo('Camera Explainer Transition_Preview.mp4'),
-    type: 'video',
-    alt: 'Camera Setup Title Card',
-    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Camera Explainer Transition.jpg`,
-  },
+  // {
+  //   title: 'Camera Setup Title Card',
+  //   description: 'An introductory title card created for a video project focused on explaining how to set up a Sony A660 camera for video shooting. This graphic was designed with an alpha chaNnel to transition between video footage.',
+  //   media: projectPathFullVideo('Camera Explainer Transition_Full.mp4'),
+  //   preview: projectPathPreviewVideo('Camera Explainer Transition_Preview.mp4'),
+  //   type: 'video',
+  //   alt: 'Camera Setup Title Card',
+  //   thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Camera Explainer Transition.jpg`,
+  // },
   {
     title: 'Luthen\'s Monologue',
     description: 'A kinetic typography project set to a portion of Luthen\'s monologue from season 1, episode 10 of Andor focused on creating interesting motion with primarily typographic elements.',
@@ -126,20 +183,20 @@ const motionProjects: Project[] = [
 
 const designProjects: Project[] = [
   {
-    title: 'Ray-Ban Meta Glasses Advertisement',
-    description: 'A fake advertisement for Meta-Ray Ban AI glasses, critiquing the threat to privacy that they represent. This project was creating in Photoshop in collaboration with James Adenuga.',
-    media: projectPathImage('MetaRayban.jpg'),
-    type: 'image',
-    alt: 'Ray-Ban Meta Glasses Advertisement',
-    blurBackground: true,
-  },
-  {
     title: 'Paranoia',
     description: 'A digital illustration exploring the feeling of paranoia. Created in Photoshop by compositing several photographic and illustrative elements and layering adjustment and texture layers to create a surreal, uneasy aesthetic.',
     media: projectPathImage('Paranoia.jpg'),
     type: 'image',
     alt: 'Paranoia',
-    blurBackground: true,
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Paranoia.jpg`,
+  },
+  {
+    title: 'Ray-Ban Meta Glasses Advertisement',
+    description: 'A fake advertisement for Meta-Ray Ban AI glasses, critiquing the threat to privacy that they represent. This project was creating in Photoshop in collaboration with James Adenuga.',
+    media: projectPathImage('MetaRayban.jpg'),
+    type: 'image',
+    alt: 'Ray-Ban Meta Glasses Advertisement',
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/MetaRayban.jpg`,
   },
   {
     title: 'The Aperture',
@@ -147,7 +204,7 @@ const designProjects: Project[] = [
     media: projectPathImage('The Aperture.jpg'),
     type: 'image',
     alt: 'The Aperture',
-    blurBackground: true,
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/The Aperture.jpg`,
   },
   {
     title: 'Stained Glass Warlock',
@@ -155,7 +212,7 @@ const designProjects: Project[] = [
     media: projectPathImage('Stained Glass Warlock.jpg'),
     type: 'image',
     alt: 'Stained Glass Warlock',
-    blurBackground: true,
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Stained Glass Warlock.jpg`,
   },
   {
     title: 'Polaroid Illustration',
@@ -163,7 +220,7 @@ const designProjects: Project[] = [
     media: projectPathImage('Polaroid Illustration.png'),
     type: 'image',
     alt: 'Polaroid Illustration',
-    blurBackground: true,
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Polaroid Illustration.png`,
   },
   {
     title: 'AEE Warning Posters',
@@ -172,7 +229,7 @@ const designProjects: Project[] = [
     media: projectPathImage('AAE Warning 1.jpg'),
     type: 'image',
     alt: 'AEE Warning Poster 1 featuring an NES controller',
-    blurBackground: true,
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/AAE Warning 1.jpg`,
     additionalMedia: [
       {
         media: projectPathImage('AAE Warning 2.jpg'),
@@ -327,16 +384,10 @@ function Portfolio() {
               SYSTEM DIRECTORY / 02
             </p>
 
-            <h1 className="font-paroxysm text-4xl leading-none tracking-tight sm:text-5xl lg:text-7xl">
-              CREATIVE WORK
-            </h1>
-
             <div className="mt-5 grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
-              <p className="max-w-2xl text-sm leading-7 sm:text-base">
-                A collection of motion graphics, illustration, and
-                graphic layout design exploring visual storytelling, movement, and
-                experimental aesthetics.
-              </p>
+              <h1 className="font-paroxysm text-4xl leading-none tracking-tight sm:text-5xl lg:text-7xl">
+                CREATIVE WORK
+              </h1>
 
               <p className="font-mono text-xs leading-5 text-[#756a5d]">
                 PROJECTS: {String(allProjects.length).padStart(2, '0')}
@@ -367,10 +418,10 @@ function Portfolio() {
                 "
               >
                 <span className="min-w-0">
-                  <span className="mb-1 block text-[10px] text-[#756a5d] group-hover:text-[#c0b69f]">
+                  <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 01
                   </span>
-                  <span className="block">MOTION GRAPHICS</span>
+                  <span className="font-rounded text-[14px]">MOTION GRAPHICS</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>
@@ -388,10 +439,10 @@ function Portfolio() {
                 "
               >
                 <span className="min-w-0">
-                  <span className="mb-1 block text-[10px] text-[#756a5d] group-hover:text-[#c0b69f]">
+                  <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 02
                   </span>
-                  <span className="block">DESIGN</span>
+                  <span className="font-rounded text-[14px]">DESIGN</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>
@@ -409,10 +460,10 @@ function Portfolio() {
                 "
               >
                 <span className="min-w-0">
-                  <span className="mb-1 block text-[10px] text-[#756a5d] group-hover:text-[#c0b69f]">
+                  <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 03
                   </span>
-                  <span className="block">SKETCHBOOK</span>
+                  <span className="font-rounded text-[14px]">SKETCHBOOK</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>

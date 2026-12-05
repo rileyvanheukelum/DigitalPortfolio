@@ -164,22 +164,6 @@ function WebDev() {
           </div>
         </header>
 
-        {/* Project index */}
-        <nav
-          aria-label="Project index"
-          className="mb-8 flex flex-wrap gap-2"
-        >
-          {projects.map((project) => (
-            <a
-              key={project.id}
-              href={`#project-${project.id}`}
-              className="border border-[#8c8174] px-3 py-2 font-mono text-xs transition-colors hover:bg-[#f0edda] hover:text-[#dedcc4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#302b27]"
-            >
-              {project.id} / {project.name}
-            </a>
-          ))}
-        </nav>
-
         {/* Project directory */}
         <section
           aria-label="Web development projects"

@@ -49,3 +49,38 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* =========================================
+   GLOBAL SCROLLBAR STYLING
+   ========================================= */
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #dad5bf #302b27;
+}
+
+/* Chrome, Edge, Safari */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #302b27;
+  border-left: 1px solid #dad5bf;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #dad5bf;
+  border: 2px solid #302b27;
+  border-radius: 0;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #dad5bf;
+}
+
+*::-webkit-scrollbar-corner {
+  background: #302b27;
+}
