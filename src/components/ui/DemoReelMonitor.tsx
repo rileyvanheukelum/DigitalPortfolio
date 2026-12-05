@@ -498,12 +498,10 @@ function DemoReelMonitor({
               onClick={onScreenClick}
               className="
                 absolute
-                left-0
-                top-1/2
+                inset-0
                 block
-                aspect-video
+                h-full
                 w-full
-                -translate-y-1/2
                 cursor-pointer
                 object-cover
               "
@@ -518,13 +516,9 @@ function DemoReelMonitor({
               aria-label="Enter demo reel"
               className={`
                 absolute
-                left-0
-                top-1/2
+                inset-0
                 z-20
                 flex
-                aspect-video
-                w-full
-                -translate-y-1/2
                 cursor-pointer
                 flex-col
                 items-center
@@ -546,7 +540,7 @@ function DemoReelMonitor({
               <span
                 className={`
                   font-paroxysm
-                  text-[clamp(18px,5cqw,42px)]
+                  text-[clamp(18px,8cqw,42px)]
                   leading-[0.9]
                   tracking-[-0.04em]
                   text-[#dedcc4]
@@ -569,7 +563,7 @@ function DemoReelMonitor({
                 className={`
                   mt-[clamp(4px,1cqw,8px)]
                   font-rounded
-                  text-[clamp(9px,1.7cqw,16px)]
+                  text-[clamp(9px,4cqw,16px)]
                   font-bold
                   tracking-[0.08em]
                   text-[#dedcc4]

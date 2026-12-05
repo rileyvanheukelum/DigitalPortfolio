@@ -28,10 +28,17 @@ function Home() {
     return () => window.clearTimeout(timer)
   }, [])
 
+  // const handleScreenClick = () => {
+  //   if (showIntro) {
+  //     setShowIntro(false)
+  //     return
+  //   }
+
+  //   setShowLightbox(true)
+  // }
   const handleScreenClick = () => {
     if (showIntro) {
       setShowIntro(false)
-      return
     }
 
     setShowLightbox(true)
