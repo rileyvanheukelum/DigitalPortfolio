@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import ProjectProcessPage from './ProjectProcessPage'
 import type { ProcessPageContent } from './ProjectProcessPage'
@@ -120,25 +119,35 @@ function ProjectLightbox({
           event.stopPropagation()
           handlePrevious()
         }}
-        className="absolute left-2 top-1/2 z-[110] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#dedcc4] bg-[#302b27] font-rounded text-xl text-[#dedcc4] transition-transform hover:scale-105 sm:left-6 sm:h-12 sm:w-12 sm:text-2xl"
+        className="absolute left-2 top-1/2 z-[110] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#dad5bf] bg-[#302b27] text-[#dad5bf] transition-transform hover:scale-105 sm:left-6 sm:h-12 sm:w-12"
         aria-label={`Previous project: ${previousProject.title}`}
       >
-        ←
+        <svg
+          className="h-5 w-5 sm:h-6 sm:w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
       </button>
 
       {/* Project content */}
       <div
         className="
-          relative flex max-h-[90dvh] w-full max-w-[1000px]
-          flex-col items-center overflow-y-auto overscroll-contain py-10
-          px-5
+          project-scrollbar flex max-h-[90dvh] w-full max-w-[1000px]
+          flex-col items-center overflow-y-auto overscroll-contain
+          px-5 py-8 sm:px-8 sm:py-10
         "
         onClick={(event) => event.stopPropagation()}
       >
         {showProcessPage && project.processPage ? (
           <>
             {/* Return to project */}
-            <div className="mb-6 flex w-full">
+            <div className="mb-6 flex w-full flex justify-between">
               <button
                 type="button"
                 onClick={() => setShowProcessPage(false)}
@@ -151,6 +160,23 @@ function ProjectLightbox({
               >
                 ← BACK TO PROJECT
               </button>
+
+              {/* Close button */}
+              <button
+                type="button"
+                onClick={onClose}
+                className="
+                  justify-self-end flex h-8 w-8
+                  items-center justify-center
+                  rounded-full border border-[#dedcc4]
+                  bg-[#302b27] font-rounded text-sm
+                  text-[#dedcc4] transition-transform
+                  hover:scale-105
+                "
+                aria-label="Close expanded project"
+              >
+                ×
+              </button>
             </div>
 
             {/* Process page */}
@@ -161,13 +187,44 @@ function ProjectLightbox({
           </>
         ) : (
           <>
-            {/* Project title */}
-            <h2 className="mb-4 max-w-[75vw] text-center font-rounded text-lg font-bold text-[#dedcc4] sm:text-xl">
-              {project.title}
-            </h2>
+            {/* Project header */}
+            <div className="flex w-full flex-col gap-3 pb-4 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-3 sm:pb-6">
 
-            {/* Main media */}
-            <div className="flex min-h-0 w-full items-center justify-center">
+              {/* Mobile top row: Counter and close button */}
+              <div className="flex w-full items-center justify-between sm:contents">
+
+                {/* Project counter */}
+                <p className="whitespace-nowrap font-rounded text-[10px] text-[#8c8174] sm:justify-self-start sm:text-xs">
+                  PROJECT {currentIndex + 1} / {projects.length}
+                </p>
+
+                {/* Close button */}
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="
+                    flex h-8 w-8 shrink-0 items-center justify-center
+                    rounded-full border border-[#dedcc4]
+                    bg-[#302b27] font-rounded text-sm
+                    text-[#dedcc4] transition-transform
+                    hover:scale-105 sm:justify-self-end
+                  "
+                  aria-label="Close expanded project"
+                >
+                  ×
+                </button>
+
+              </div>
+
+              {/* Project title */}
+              <h2 className="w-full text-center font-rounded text-base font-bold text-[#dedcc4] sm:col-start-2 sm:row-start-1 sm:w-auto sm:max-w-[600px] sm:text-xl">
+                {project.title}
+              </h2>
+
+            </div>
+
+            {/* Main project media */}
+            <div className="flex w-full items-center justify-center">
               {currentMedia.type === 'image' ? (
                 <img
                   key={currentMedia.media}
@@ -198,7 +255,7 @@ function ProjectLightbox({
 
             {/* Media navigation */}
             {mediaItems.length > 1 && (
-              <div className="mt-4 flex w-full max-w-[700px] flex-col items-center gap-3">
+              <div className="flex w-full max-w-[700px] flex-col items-center gap-3">
                 <div
                   className="flex max-w-full flex-wrap justify-center gap-2"
                   aria-label="Choose project image"
@@ -206,7 +263,7 @@ function ProjectLightbox({
                   <button
                     type="button"
                     onClick={handlePreviousMedia}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8c8174] bg-[#302b27] text-lg text-[#dedcc4] transition-colors hover:bg-[#51483f]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8c8174] bg-[#302b27] text-lg text-[#dad5bf] transition-colors hover:bg-[#51483f]"
                     aria-label="Previous image in project"
                   >
                     ←
@@ -252,7 +309,7 @@ function ProjectLightbox({
             )}
 
             {/* Project description */}
-            <p className="mt-4 max-w-2xl px-4 text-center font-rounded text-sm leading-6 text-[#bdb5a3]">
+            <p className="w-full max-w-[850px] text-center font-rounded text-sm leading-6 text-[#bdb5a3] sm:text-base py-6">
               {project.description}
             </p>
 
@@ -265,7 +322,7 @@ function ProjectLightbox({
                   setCurrentMediaIndex(0)
                 }}
                 className="
-                  mt-6 border border-[#dedcc4]
+                  border border-[#dedcc4]
                   bg-[#302b27] px-5 py-3
                   font-mono text-xs tracking-[0.15em]
                   text-[#dad5bf]
@@ -275,23 +332,8 @@ function ProjectLightbox({
                 VIEW PROJECT PROCESS →
               </button>
             )}
-
-            {/* Project counter */}
-            <p className="mt-4 font-rounded text-xs text-[#8c8174]">
-              PROJECT {currentIndex + 1} / {projects.length}
-            </p>
           </>
         )}
-
-        {/* Close button */}
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute right-1 top-1 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-[#dedcc4] bg-[#302b27] font-rounded text-sm text-[#dedcc4] transition-transform hover:scale-105 sm:right-0 sm:top-0"
-          aria-label="Close expanded project"
-        >
-          ×
-        </button>
       </div>
 
       {/* Next project */}
@@ -301,10 +343,20 @@ function ProjectLightbox({
           event.stopPropagation()
           handleNext()
         }}
-        className="absolute right-2 top-1/2 z-[110] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#dedcc4] bg-[#302b27] font-rounded text-xl text-[#dedcc4] transition-transform hover:scale-105 sm:right-6 sm:h-12 sm:w-12 sm:text-2xl"
+        className="absolute right-2 top-1/2 z-[110] flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#dad5bf] bg-[#302b27] text-[#dad5bf] transition-transform hover:scale-105 sm:right-6 sm:h-12 sm:w-12"
         aria-label={`Next project: ${nextProject.title}`}
       >
-        →
+        <svg
+          className="h-5 w-5 sm:h-6 sm:w-6"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
       </button>
     </div>
   )
