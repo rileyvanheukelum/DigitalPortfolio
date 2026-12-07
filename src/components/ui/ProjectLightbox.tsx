@@ -33,8 +33,8 @@ function ProjectLightbox({
   onClose,
   onNavigate,
 }: ProjectLightboxProps) {
-  const [currentMediaIndex, setCurrentMediaIndex] = useState(0)
   const [showProcessPage, setShowProcessPage] = useState(false)
+  const [playingMediaIndex, setPlayingMediaIndex] = useState<number | null>(null)
 
   // Keep the primary media first in the collection.
   const mediaItems: ProjectMedia[] = [
@@ -46,8 +46,6 @@ function ProjectLightbox({
     },
     ...(project.additionalMedia ?? []),
   ]
-
-  const currentMedia = mediaItems[currentMediaIndex]
 
   const currentIndex = projects.findIndex(
     (item) => item.title === project.title
@@ -61,8 +59,8 @@ function ProjectLightbox({
 
   // Reset the lightbox whenever another project is opened.
   useEffect(() => {
-    setCurrentMediaIndex(0)
     setShowProcessPage(false)
+    setPlayingMediaIndex(null)
   }, [project.title])
 
   const handlePrevious = () => {
@@ -73,18 +71,7 @@ function ProjectLightbox({
     onNavigate(nextProject)
   }
 
-  const handlePreviousMedia = () => {
-    setCurrentMediaIndex(
-      (index) => (index - 1 + mediaItems.length) % mediaItems.length
-    )
-  }
-
-  const handleNextMedia = () => {
-    setCurrentMediaIndex(
-      (index) => (index + 1) % mediaItems.length
-    )
-  }
-
+  // Keyboard navigation between projects.
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'ArrowLeft') {
@@ -147,7 +134,7 @@ function ProjectLightbox({
         {showProcessPage && project.processPage ? (
           <>
             {/* Return to project */}
-            <div className="mb-6 flex w-full flex justify-between">
+            <div className="mb-6 flex w-full items-center justify-between">
               <button
                 type="button"
                 onClick={() => setShowProcessPage(false)}
@@ -166,8 +153,7 @@ function ProjectLightbox({
                 type="button"
                 onClick={onClose}
                 className="
-                  justify-self-end flex h-8 w-8
-                  items-center justify-center
+                  flex h-8 w-8 items-center justify-center
                   rounded-full border border-[#dedcc4]
                   bg-[#302b27] font-rounded text-sm
                   text-[#dedcc4] transition-transform
@@ -192,9 +178,8 @@ function ProjectLightbox({
 
               {/* Mobile top row: Counter and close button */}
               <div className="flex w-full items-center justify-between sm:contents">
-
                 {/* Project counter */}
-                <p className="whitespace-nowrap font-rounded text-[10px] text-[#8c8174] sm:justify-self-start sm:text-xs">
+                <p className="whitespace-nowrap font-rounded text-[10px] text-[#8c8174] sm:col-start-1 sm:row-start-1 sm:justify-self-start sm:text-xs">
                   PROJECT {currentIndex + 1} / {projects.length}
                 </p>
 
@@ -207,109 +192,174 @@ function ProjectLightbox({
                     rounded-full border border-[#dedcc4]
                     bg-[#302b27] font-rounded text-sm
                     text-[#dedcc4] transition-transform
-                    hover:scale-105 sm:justify-self-end
+                    hover:scale-105 sm:col-start-3 sm:row-start-1 sm:justify-self-end
                   "
                   aria-label="Close expanded project"
                 >
                   ×
                 </button>
-
               </div>
 
               {/* Project title */}
               <h2 className="w-full text-center font-rounded text-base font-bold text-[#dedcc4] sm:col-start-2 sm:row-start-1 sm:w-auto sm:max-w-[600px] sm:text-xl">
                 {project.title}
               </h2>
-
             </div>
 
-            {/* Main project media */}
-            <div className="flex w-full items-center justify-center">
-              {currentMedia.type === 'image' ? (
-                <img
-                  key={currentMedia.media}
-                  src={currentMedia.media}
-                  alt={currentMedia.alt}
-                  className={`max-w-full object-contain ${
-                    mediaItems.length > 1
-                      ? 'max-h-[45vh] sm:max-h-[55vh]'
-                      : 'max-h-[55vh] sm:max-h-[65vh]'
-                  }`}
-                />
-              ) : (
-                <video
-                  key={currentMedia.media}
-                  src={currentMedia.media}
-                  controls
-                  autoPlay
-                  playsInline
-                  preload="metadata"
-                  className={`max-w-full ${
-                    mediaItems.length > 1
-                      ? 'max-h-[42vh] sm:max-h-[48vh]'
-                      : 'max-h-[55vh] sm:max-h-[65vh]'
-                  }`}
-                />
-              )}
-            </div>
-
-            {/* Media navigation */}
+            {/* Single media item: preserve the original display */}
+            {mediaItems.length === 1 && (
+              <div className="flex w-full items-center justify-center">
+                {mediaItems[0].type === 'image' ? (
+                  <img
+                    src={mediaItems[0].media}
+                    alt={mediaItems[0].alt}
+                    className="max-h-[55vh] max-w-full object-contain sm:max-h-[65vh]"
+                  />
+                ) : (
+                  <video
+                    src={mediaItems[0].media}
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    className="max-h-[55vh] max-w-full sm:max-h-[65vh]"
+                  />
+                )}
+              </div>
+            )}
+            
+            {/* Multiple media items: horizontal gallery */}
             {mediaItems.length > 1 && (
-              <div className="flex w-full max-w-[700px] flex-col items-center gap-3">
+              <div className="flex w-full flex-col items-center gap-3">
+
+                {/* Horizontal scrolling media row */}
                 <div
-                  className="flex max-w-full flex-wrap justify-center gap-2"
-                  aria-label="Choose project image"
+                  className="
+                    project-scrollbar flex w-full max-w-[950px]
+                    snap-x snap-mandatory gap-5
+                    overflow-x-auto overflow-y-hidden
+                    overscroll-x-contain pb-4
+                  "
+                  aria-label="Project media gallery"
                 >
-                  <button
-                    type="button"
-                    onClick={handlePreviousMedia}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8c8174] bg-[#302b27] text-lg text-[#dad5bf] transition-colors hover:bg-[#51483f]"
-                    aria-label="Previous image in project"
-                  >
-                    ←
-                  </button>
-
                   {mediaItems.map((item, index) => (
-                    <button
-                      key={item.media}
-                      type="button"
-                      onClick={() => setCurrentMediaIndex(index)}
-                      aria-label={`View image ${index + 1}: ${item.alt}`}
-                      aria-pressed={currentMediaIndex === index}
-                      className={`h-12 w-12 overflow-hidden border-2 transition-opacity sm:h-20 sm:w-20 ${
-                        currentMediaIndex === index
-                          ? 'border-[#dedcc4] opacity-100'
-                          : 'border-[#756a5d] opacity-60 hover:opacity-100'
-                      }`}
+                    <div
+                      key={`${item.media}-${index}`}
+                      className="
+                        flex w-[85%] shrink-0 snap-center
+                        flex-col items-center justify-center
+                        sm:w-[80%]
+                      "
                     >
-                      {item.type === 'image' ? (
-                        <img
-                          src={item.thumbnail ?? item.media}
-                          alt=""
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        <span className="flex h-full w-full items-center justify-center bg-[#302b27] font-mono text-xs text-[#dedcc4]">
-                          VIDEO
-                        </span>
-                      )}
-                    </button>
-                  ))}
+                      {/* Media display */}
+                      <div className="flex w-full items-center justify-center">
 
-                  <button
-                    type="button"
-                    onClick={handleNextMedia}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#8c8174] bg-[#302b27] text-lg text-[#dedcc4] transition-colors hover:bg-[#51483f]"
-                    aria-label="Next image in project"
-                  >
-                    →
-                  </button>
+                        {item.type === 'image' ? (
+                          <img
+                            src={item.media}
+                            alt={item.alt}
+                            loading="lazy"
+                            className="
+                              max-h-[50vh] max-w-full
+                              object-contain sm:max-h-[60vh]
+                            "
+                          />
+                        ) : playingMediaIndex === index ? (
+                          /* Video player after thumbnail is clicked */
+                          <video
+                            key={item.media}
+                            src={item.media}
+                            poster={item.thumbnail}
+                            controls
+                            autoPlay
+                            playsInline
+                            preload="metadata"
+                            className="
+                              max-h-[55vh] max-w-full
+                              sm:max-h-[65vh]
+                            "
+                          />
+                        ) : (
+                          /* Video thumbnail / play button */
+                          <button
+                            type="button"
+                            onClick={() => setPlayingMediaIndex(index)}
+                            className="
+                              group relative flex w-full
+                              items-center justify-center overflow-hidden
+                              border border-[#302b27]
+                              transition-colors hover:border-[#dad5bf]
+                            "
+                            aria-label={`Play video: ${item.alt}`}
+                          >
+                            {item.thumbnail ? (
+                              <img
+                                src={item.thumbnail}
+                                alt={`Preview: ${item.alt}`}
+                                loading="lazy"
+                                className="
+                                  h-full w-full object-contain
+                                  transition-transform duration-300
+                                  group-hover:scale-[1.02]
+                                "
+                              />
+                            ) : (
+                              <div className="
+                                flex h-full w-full flex-col
+                                items-center justify-center gap-3
+                                bg-[#302b27]
+                              ">
+                                <span className="font-mono text-sm tracking-[0.2em] text-[#8c8174]">
+                                  VIDEO PREVIEW
+                                </span>
+                                <span className="font-mono text-[10px] tracking-widest text-[#756a5d]">
+                                  {item.alt}
+                                </span>
+                              </div>
+                            )}
+
+                            {/* Play button overlay */}
+                            <span className="
+                              absolute flex h-16 w-16
+                              items-center justify-center
+                              rounded-full border-2 border-[#dad5bf]
+                              bg-[#302b27]/85
+                              text-[#dad5bf]
+                              shadow-lg
+                              transition-all duration-200
+                              group-hover:scale-110
+                              group-hover:bg-[#51483f]
+                            ">
+                              <svg
+                                className="h-7 w-7"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                aria-hidden="true"
+                              >
+                                <path d="M8 5v14l11-7z" />
+                              </svg>
+                            </span>
+                          </button>
+                        )}
+
+                      </div>
+
+                      {/* Media item number */}
+                      <p className="
+                        mt-3 w-full text-center
+                        font-mono text-[12px]
+                        tracking-[0.15em] text-[#8c8174]
+                      ">
+                        MEDIA {String(index + 1).padStart(2, '0')} / {String(mediaItems.length).padStart(2, '0')}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
 
             {/* Project description */}
-            <p className="w-full max-w-[850px] text-center font-rounded text-sm leading-6 text-[#bdb5a3] sm:text-base py-6">
+            <p className="w-full max-w-[850px] py-6 text-center font-rounded text-sm leading-6 text-[#bdb5a3] sm:text-base">
               {project.description}
             </p>
 
@@ -318,8 +368,8 @@ function ProjectLightbox({
               <button
                 type="button"
                 onClick={() => {
+                  setPlayingMediaIndex(null)
                   setShowProcessPage(true)
-                  setCurrentMediaIndex(0)
                 }}
                 className="
                   border border-[#dedcc4]

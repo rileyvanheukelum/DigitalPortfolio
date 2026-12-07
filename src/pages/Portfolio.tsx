@@ -125,6 +125,30 @@ const motionProjects: Project[] = [
     thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Ainulindale Explainer Video.jpg`,
   },
   {
+    title: 'Exposure Triangle Animations',
+    description:
+      'A title card and two illustrative animations developed for a collaborative video project explaining the exposure triangle in photography. Designed a style guide and created corresponding animations that were edited together with video footage from other team memebers.',
+    media: projectPathFullVideo('Exposure Balance_Full.mp4'),
+    preview: projectPathPreviewVideo('Exposure Balance_Preview.mp4'),
+    type: 'video',
+    alt: 'Exposure Balance Explainer',
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Exposure Balance.jpg`,
+    additionalMedia: [
+      {
+        media: projectPathFullVideo('Exposure Triangle_Full.mp4'),
+        type: 'video',
+        alt: 'Exposure Triangle Title Card',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Exposure Triangle.jpg`,
+      },
+      {
+        media: projectPathFullVideo('Flipbook_Full.mp4'),
+        type: 'video',
+        alt: 'Bouncing Ball Flipbook',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Flipbook.jpg`,
+      }
+    ],
+  },
+  {
     title: 'Windows 95 Styled Animated Joke',
     description: 'An animated question-response joke inspired by retro Windows 95 computer boot up sequences and OS interfaces.',
     media: projectPathFullVideo('Windows95 Joke_Full.mp4'),
@@ -133,24 +157,6 @@ const motionProjects: Project[] = [
     alt: 'Windows 95 Styled Animated Joke',
     thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Windows95 Joke.jpg`,
     blurBackground: true,
-  },
-  {
-    title: 'Exposure Balance Explainer',
-    description: 'An animated illustration of the balance of aperture, shutter speed, and ISO that affect the exposure of an image, created as part of a larger explainer video on camera exposure as a whole.',
-    media: projectPathFullVideo('Exposure Balance_Full.mp4'),
-    preview: projectPathPreviewVideo('Exposure Balance_Preview.mp4'),
-    type: 'video',
-    alt: 'Exposure Balance Explainer',
-    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Exposure Balance.jpg`,
-  },
-  {
-    title: 'Exposure Triangle Title Card',
-    description: 'An introductory title card created for a video project focused on explaining the exposure triangle in photography.',
-    media: projectPathFullVideo('Exposure Triangle_Full.mp4'),
-    preview: projectPathPreviewVideo('Exposure Triangle_Preview.mp4'),
-    type: 'video',
-    alt: 'Exposure Triangle Title Card',
-    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Exposure Triangle.jpg`,
   },
   // {
   //   title: 'Camera Setup Title Card',
