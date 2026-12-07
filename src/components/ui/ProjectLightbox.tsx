@@ -246,9 +246,8 @@ function ProjectLightbox({
                     <div
                       key={`${item.media}-${index}`}
                       className="
-                        flex w-[85%] shrink-0 snap-center
+                        flex w-[50%] shrink-0 snap-center
                         flex-col items-center justify-center
-                        sm:w-[80%]
                       "
                     >
                       {/* Media display */}

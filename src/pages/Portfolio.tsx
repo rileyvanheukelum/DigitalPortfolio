@@ -248,90 +248,79 @@ const designProjects: Project[] = [
         alt: 'AEE Warning Poster 3 featuring an office desk',
       },
     ],
-  },
-  // {
-  //   title: 'Chess Club Poster',
-  //   description: 'A poster graphic designed using Affinity Designer and Affinity Publisher to gather interest to start a new chess club at Houghton University.',
-  //   media: projectPathImage('Chess Club Poster.png'),
-  //   type: 'image',
-  //   alt: 'Chess Club Poster',
-  //   blurBackground: true,
-  // },
+  }
 ]
 
 const sketchbookProjects: Project[] = [
-  {
-    title: 'Cemetery Statue',
-    description: 'A pencil sketch of a gravestone statue found at Saint Bonaventure Cemetery in Savannah Georgia. Sketched from reference to practice shading, cloth deformation, and human posing.',
+    {
+    title: 'Portraits',
+    description: 'A collection of graphite portrait sketchs. Sketched from reference to practice shading, 3D form, and human facial anatomy.',
+    media: projectPathImage('Woman Portrait.jpeg'),
+    type: 'image',
+    alt: 'Portrait of a woman',
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Woman Portrait.jpeg`,
+    blurBackground: true,
+    additionalMedia: [
+      {
+        media: projectPathImage('Fisherman.jpeg'),
+        type: 'image',
+        alt: 'An elderly fisherman',
+      },
+      {
+        media: projectPathImage('Oppenheimer.jpeg'),
+        type: 'image',
+        alt: 'Cillian Murphy as J. Robert Oppenheimer',
+      },
+      {
+        media: projectPathImage('Man Portrait.jpeg'),
+        type: 'image',
+        alt: 'Portrait of a man',
+      },
+      {
+        media: projectPathImage('The Grabber.jpeg'),
+        type: 'image',
+        alt: 'Ethan Hawke as The Grabber',
+      },
+      {
+        media: projectPathImage('Chef Slowik.jpeg'),
+        type: 'image',
+        alt: 'Ralph Fiennes as Chef Julian Slowik',
+      },
+    ],
+  },
+    {
+    title: 'Figure Poses',
+    description: 'Graphite figure pose sketches. Sketched from reference to practice shading, cloth deformation, and human posing and anatomy.',
     media: projectPathImage('Cemetery Statue.jpeg'),
     type: 'image',
     alt: 'Cemetery Statue Sketch',
-    blurBackground: true,
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Cemetery Statue.jpeg`,
+    additionalMedia: [
+      {
+        media: projectPathImage('Woman in Dress.jpeg'),
+        type: 'image',
+        alt: 'Woman in a dress',
+      },
+      {
+        media: projectPathImage('Man in Suit.jpeg'),
+        type: 'image',
+        alt: 'Man in a suit and fedora',
+      },
+      {
+        media: projectPathImage('Pinstripe Suit.jpeg'),
+        type: 'image',
+        alt: 'Man in a pinstripe suit',
+      },
+    ],
   },
-  {
-    title: 'Oppenheimer',
-    description: 'A portrait sketch of Cillian Murphy as J. Robert Oppenheimer from the movie Oppenheimer by Christopher Nolan. Sketched from reference to practice shading, 3D form, and human facial anatomy.',
-    media: projectPathImage('Oppenheimer.jpeg'),
-    type: 'image',
-    alt: 'Oppenheimer Sketch',
-    blurBackground: true,
-  },
-  {
-    title: 'The Grabber',
-    description: 'A portrait sketch of Ethan Hawke wearing a mask as The Grabber from the movie The Black Phone. Sketched from reference to practice shading, perspective, and 3D form.',
-    media: projectPathImage('The Grabber.jpeg'),
-    type: 'image',
-    alt: 'The Grabber Sketch',
-    blurBackground: true,
-  },
-  {
-    title: 'Man in Suit',
-    description: 'A sketch drawing of a man posing in a suit and fedora. Sketched from reference to practice shading and human figure posing.',
-    media: projectPathImage('Man in Suit.jpeg'),
-    type: 'image',
-    alt: 'Man in Suit Sketch',
-    blurBackground: true,
-  },
-  {
-    title: 'Woman in Dress',
-    description: 'A sketch drawing of a woman posing in a flowing dress. Sketched from reference to practice cloth deformation, shading, human figure posing',
-    media: projectPathImage('Woman in Dress.jpeg'),
-    type: 'image',
-    alt: 'Woman in Dress Sketch',
-    blurBackground: true,
-  },
-  {
-    title: 'Chef Slowik',
-    description: 'A portrait sketch of Ralph Fiennes as Chef Julian Slowik from the movie The Menu. Sketched from reference to practice shading, 3D form, and human facial anatomy.',
-    media: projectPathImage('Chef Slowik.jpeg'),
-    type: 'image',
-    alt: 'Chef Slowik Sketch',
-    blurBackground: true,
-  },
-  {
-    title: 'Portrait of a Woman',
-    description: 'A portrait sketch of an old studio photograph of a young woman with dark, curled hair and a white dress. Sketched from reference to practice shading, 3D form, and human facial anatomy.',
-    media: projectPathImage('Woman Portrait.jpeg'),
-    type: 'image',
-    alt: 'Portrait of a Woman Sketch',
-    blurBackground: true,
-  },
-    {
-    title: 'Hands',
-    description: 'Two sketches of hands drawn from life, one in a relaxed semi-open pose and the other in mid-snap. Used to practice 3D form, shading, and hand anatomy.',
-    media: projectPathImage('Hands.jpeg'),
-    type: 'image',
-    alt: 'Hands Sketch',
-    blurBackground: true,
-  },
-  {
-    title: 'Pinstripe Suit',
-    description: 'A sketch of a man in a pinstripe suit. Sketched from reference to practice texture, 3D form, and human figure posing.',
-    media: projectPathImage('Pinstripe Suit.jpeg'),
-    type: 'image',
-    alt: 'Pinstripe Suit Sketch',
-    blurBackground: true,
-  }
+  // {
+  //   title: 'Hands',
+  //   description: 'Two sketches of hands drawn from life, one in a relaxed semi-open pose and the other in mid-snap. Used to practice 3D form, shading, and hand anatomy.',
+  //   media: projectPathImage('Hands.jpeg'),
+  //   type: 'image',
+  //   alt: 'Hands Sketch',
+  //   blurBackground: true,
+  // },
 ]
 
 const allProjects = [
