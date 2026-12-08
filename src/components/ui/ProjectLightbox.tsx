@@ -36,6 +36,17 @@ function ProjectLightbox({
   const [showProcessPage, setShowProcessPage] = useState(false)
   const [playingMediaIndex, setPlayingMediaIndex] = useState<number | null>(null)
 
+  // Prevent background page scrolling while the lightbox is open.
+  useEffect(() => {
+    const originalOverflow = document.body.style.overflow
+
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = originalOverflow
+    }
+  }, [])
+
   // Keep the primary media first in the collection.
   const mediaItems: ProjectMedia[] = [
     {
