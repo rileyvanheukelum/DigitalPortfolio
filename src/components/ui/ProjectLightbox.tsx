@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import ProjectProcessPage from './ProjectProcessPage'
 import type { ProcessPageContent } from './ProjectProcessPage'
@@ -38,6 +38,8 @@ function ProjectLightbox({
   const [playingMediaIndex, setPlayingMediaIndex] = useState<number | null>(null)
   const [zoomedImage, setZoomedImage] = useState<number | null>(null)
   const [imagePosition, setImagePosition] = useState({ x: 50, y: 50 })
+  const mediaGalleryRef = useRef<HTMLDivElement>(null)
+  const [navigationDirection, setNavigationDirection] = useState<'previous' | 'next'>('next')
 
   // Toggle zoom on an image, using the click position as the zoom origin.
   const toggleImageZoom = (
@@ -122,27 +124,95 @@ function ProjectLightbox({
     setImagePosition({ x: 50, y: 50 })
   }, [project.title])
 
-  const handlePrevious = () => {
+  // Position the media gallery according to the project navigation direction.
+  useEffect(() => {
+    const gallery = mediaGalleryRef.current
+
+    if (!gallery) return
+
+    gallery.scrollTo({
+      left: navigationDirection === 'previous'
+        ? gallery.scrollWidth - gallery.clientWidth
+        : 0,
+      behavior: 'instant',
+    })
+  }, [project.title, navigationDirection])
+
+  const handlePrevious = useCallback(() => {
+    setNavigationDirection('previous')
     onNavigate(previousProject)
-  }
+  }, [onNavigate, previousProject])
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
+    setNavigationDirection('next')
     onNavigate(nextProject)
-  }
+  }, [onNavigate, nextProject])
 
-  // Keyboard navigation between projects.
+  // Keyboard navigation between media items and projects.
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'ArrowLeft') {
-        onNavigate(previousProject)
-      }
-
-      if (event.key === 'ArrowRight') {
-        onNavigate(nextProject)
-      }
-
       if (event.key === 'Escape') {
         onClose()
+        return
+      }
+
+      // Ignore keyboard navigation while viewing the process page.
+      if (showProcessPage) return
+
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+        return
+      }
+
+      // Don't intercept arrow keys when interacting with form controls.
+      const target = event.target as HTMLElement
+
+      if (
+        target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.isContentEditable
+      ) {
+        return
+      }
+
+      const direction = event.key === 'ArrowRight' ? 1 : -1
+      const gallery = mediaGalleryRef.current
+
+      if (gallery) {
+        const maxScroll = gallery.scrollWidth - gallery.clientWidth
+        const currentScroll = gallery.scrollLeft
+        const tolerance = 2
+
+        const canScrollLeft = currentScroll > tolerance
+        const canScrollRight = currentScroll < maxScroll - tolerance
+
+        // Scroll within the gallery when another media item is available.
+        if (
+          (direction === -1 && canScrollLeft) ||
+          (direction === 1 && canScrollRight)
+        ) {
+          event.preventDefault()
+
+          const firstMediaItem = gallery.firstElementChild as HTMLElement | null
+          const scrollAmount = firstMediaItem
+            ? firstMediaItem.offsetWidth + 20
+            : gallery.clientWidth / 2
+
+          gallery.scrollBy({
+            left: direction * scrollAmount,
+            behavior: 'smooth',
+          })
+
+          return
+        }
+      }
+
+      // At the beginning or end of the gallery, navigate between projects.
+      event.preventDefault()
+
+      if (direction === -1) {
+        handlePrevious()
+      } else {
+        handleNext()
       }
     }
 
@@ -151,7 +221,12 @@ function ProjectLightbox({
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [previousProject, nextProject, onNavigate, onClose])
+  }, [
+    showProcessPage,
+    onClose,
+    handlePrevious,
+    handleNext,
+  ])
 
   return (
     <div
@@ -311,6 +386,7 @@ function ProjectLightbox({
 
                 {/* Horizontal scrolling media row */}
                 <div
+                  ref={mediaGalleryRef}
                   className="
                     project-scrollbar flex w-full max-w-[950px]
                     snap-x snap-mandatory gap-5
