@@ -262,16 +262,6 @@ const sketchbookProjects: Project[] = [
     blurBackground: true,
     additionalMedia: [
       {
-        media: projectPathImage('Fisherman.jpeg'),
-        type: 'image',
-        alt: 'An elderly fisherman',
-      },
-      {
-        media: projectPathImage('Oppenheimer.jpeg'),
-        type: 'image',
-        alt: 'Cillian Murphy as J. Robert Oppenheimer',
-      },
-      {
         media: projectPathImage('Man Portrait.jpeg'),
         type: 'image',
         alt: 'Portrait of a man',
@@ -280,6 +270,16 @@ const sketchbookProjects: Project[] = [
         media: projectPathImage('The Grabber.jpeg'),
         type: 'image',
         alt: 'Ethan Hawke as The Grabber',
+      },
+      {
+        media: projectPathImage('Oppenheimer.jpeg'),
+        type: 'image',
+        alt: 'Cillian Murphy as J. Robert Oppenheimer',
+      },
+      {
+        media: projectPathImage('Fisherman.jpeg'),
+        type: 'image',
+        alt: 'An elderly fisherman',
       },
       {
         media: projectPathImage('Chef Slowik.jpeg'),

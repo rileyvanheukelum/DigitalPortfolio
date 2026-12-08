@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { MouseEvent } from 'react'
 import ProjectProcessPage from './ProjectProcessPage'
 import type { ProcessPageContent } from './ProjectProcessPage'
 
@@ -35,6 +36,51 @@ function ProjectLightbox({
 }: ProjectLightboxProps) {
   const [showProcessPage, setShowProcessPage] = useState(false)
   const [playingMediaIndex, setPlayingMediaIndex] = useState<number | null>(null)
+  const [zoomedImage, setZoomedImage] = useState<number | null>(null)
+  const [imagePosition, setImagePosition] = useState({ x: 50, y: 50 })
+
+  // Toggle zoom on an image, using the click position as the zoom origin.
+  const toggleImageZoom = (
+    index: number,
+    event: MouseEvent<HTMLImageElement>
+  ) => {
+    if (zoomedImage === index) {
+      setZoomedImage(null)
+      setImagePosition({ x: 50, y: 50 })
+      return
+    }
+
+    const bounds = event.currentTarget.parentElement?.getBoundingClientRect()
+      ?? event.currentTarget.getBoundingClientRect()
+
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100
+
+    setImagePosition({
+      x: Math.max(0, Math.min(100, x)),
+      y: Math.max(0, Math.min(100, y)),
+    })
+
+    setZoomedImage(index)
+  }
+
+  // Pan the zoomed image as the pointer moves.
+  const panImage = (
+    index: number,
+    event: MouseEvent<HTMLDivElement>
+  ) => {
+    if (zoomedImage !== index) return
+
+    const bounds = event.currentTarget.getBoundingClientRect()
+
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100
+
+    setImagePosition({
+      x: Math.max(0, Math.min(100, x)),
+      y: Math.max(0, Math.min(100, y)),
+    })
+  }
 
   // Prevent background page scrolling while the lightbox is open.
   useEffect(() => {
@@ -72,6 +118,8 @@ function ProjectLightbox({
   useEffect(() => {
     setShowProcessPage(false)
     setPlayingMediaIndex(null)
+    setZoomedImage(null)
+    setImagePosition({ x: 50, y: 50 })
   }, [project.title])
 
   const handlePrevious = () => {
@@ -221,11 +269,29 @@ function ProjectLightbox({
             {mediaItems.length === 1 && (
               <div className="flex w-full items-center justify-center">
                 {mediaItems[0].type === 'image' ? (
-                  <img
-                    src={mediaItems[0].media}
-                    alt={mediaItems[0].alt}
-                    className="max-h-[55vh] max-w-full object-contain sm:max-h-[65vh]"
-                  />
+                  <div
+                    className="
+                      relative inline-flex max-h-[65vh] max-w-full
+                      overflow-hidden
+                    "
+                    onMouseMove={(event) => panImage(0, event)}
+                  >
+                    <img
+                      src={mediaItems[0].media}
+                      alt={mediaItems[0].alt}
+                      onClick={(event) => toggleImageZoom(0, event)}
+                      className={`
+                        max-h-[55vh] max-w-full object-contain
+                        transition-transform duration-200
+                        sm:max-h-[65vh]
+                        ${zoomedImage === 0 ? 'cursor-zoom-out' : 'cursor-zoom-in'}
+                      `}
+                      style={{
+                        transform: `scale(${zoomedImage === 0 ? 2 : 1})`,
+                        transformOrigin: `${imagePosition.x}% ${imagePosition.y}%`,
+                      }}
+                    />
+                  </div>
                 ) : (
                   <video
                     src={mediaItems[0].media}
@@ -263,17 +329,31 @@ function ProjectLightbox({
                     >
                       {/* Media display */}
                       <div className="flex w-full items-center justify-center">
-
                         {item.type === 'image' ? (
-                          <img
-                            src={item.media}
-                            alt={item.alt}
-                            loading="lazy"
+                          <div
                             className="
-                              max-h-[50vh] max-w-full
-                              object-contain sm:max-h-[60vh]
+                              relative inline-flex max-h-[60vh] max-w-full
+                              overflow-hidden
                             "
-                          />
+                            onMouseMove={(event) => panImage(index, event)}
+                          >
+                            <img
+                              src={item.media}
+                              alt={item.alt}
+                              loading="lazy"
+                              onClick={(event) => toggleImageZoom(index, event)}
+                              className={`
+                                max-h-[50vh] max-w-full object-contain
+                                transition-transform duration-200
+                                sm:max-h-[60vh]
+                                ${zoomedImage === index ? 'cursor-zoom-out' : 'cursor-zoom-in'}
+                              `}
+                              style={{
+                                transform: `scale(${zoomedImage === index ? 2 : 1})`,
+                                transformOrigin: `${imagePosition.x}% ${imagePosition.y}%`,
+                              }}
+                            />
+                          </div>
                         ) : playingMediaIndex === index ? (
                           /* Video player after thumbnail is clicked */
                           <video
