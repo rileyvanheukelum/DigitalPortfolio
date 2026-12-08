@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 
 import portfolioFrame from '../../assets/Portfolio Frame.svg'
@@ -251,22 +250,25 @@ function PortfolioCRT({
               </div>
             )}
 
-            {/* Sharp project media */}
+            
             {type === 'image' ? (
-              <img
-                src={media}
-                alt={alt}
-                loading="lazy"
-                decoding="async"
-                className={`
-                  absolute inset-0 z-10
-                  block h-full w-full object-contain
-                  transition-opacity duration-500
-                  ${(hasBooted && !isBooting) || isRevealing
-                    ? 'opacity-100'
-                    : 'opacity-0'}
-                `}
-              />
+              <>
+                {/* Thumbnail or fallback image */}
+                <img
+                  src={thumbnail ?? media}
+                  alt={alt}
+                  loading="lazy"
+                  decoding="async"
+                  className={`
+                    absolute inset-0 z-10
+                    block h-full w-full object-contain
+                    transition-opacity duration-500
+                    ${((!hasBooted || isBooting) && !isRevealing)
+                      ? 'opacity-0'
+                      : 'opacity-100'}
+                  `}
+                />
+              </>
             ) : (
               <>
                 <div className="
