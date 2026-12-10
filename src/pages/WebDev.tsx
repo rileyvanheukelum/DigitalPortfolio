@@ -207,7 +207,8 @@ function WebDev() {
                 className="
                   flex
                   min-w-0
-                  min-h-[750px]
+                  md:min-h-[750px]
+                  min-h-[400px]
                   flex-col
                   self-start
                   overflow-hidden
