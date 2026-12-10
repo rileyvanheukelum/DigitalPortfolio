@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import type { MouseEvent } from 'react'
 
 export interface ProcessSection {
   heading: string
@@ -34,15 +36,71 @@ function ProcessImage({
   label: string
   aspectRatio?: string
 }) {
+  const [isZoomed, setIsZoomed] = useState(false)
+  const [imagePosition, setImagePosition] = useState({ x: 50, y: 50 })
+
+  // Toggle zoom using the click position as the zoom origin.
+  const toggleZoom = (event: MouseEvent<HTMLImageElement>) => {
+    if (isZoomed) {
+      setIsZoomed(false)
+      setImagePosition({ x: 50, y: 50 })
+      return
+    }
+
+    const bounds = event.currentTarget.parentElement?.getBoundingClientRect()
+      ?? event.currentTarget.getBoundingClientRect()
+
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100
+
+    setImagePosition({
+      x: Math.max(0, Math.min(100, x)),
+      y: Math.max(0, Math.min(100, y)),
+    })
+
+    setIsZoomed(true)
+  }
+
+  // Pan the enlarged image as the pointer moves.
+  const panImage = (event: MouseEvent<HTMLDivElement>) => {
+    if (!isZoomed) return
+
+    const bounds = event.currentTarget.getBoundingClientRect()
+
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100
+
+    setImagePosition({
+      x: Math.max(0, Math.min(100, x)),
+      y: Math.max(0, Math.min(100, y)),
+    })
+  }
+
   return (
-    <div className={`relative w-full overflow-hidden border border-[#dad5bf] bg-[#302b27] ${aspectRatio}`}>
+    <div
+      className={`
+        relative w-full overflow-hidden
+        border border-[#dad5bf] bg-[#302b27]
+        ${aspectRatio}
+      `}
+      onMouseMove={panImage}
+    >
       {src ? (
         <img
           src={src}
           alt={alt}
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-contain"
+          onClick={toggleZoom}
+          className={`
+            absolute inset-0 h-full w-full object-contain
+            transition-transform duration-200
+            ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}
+          `}
+          style={{
+            transform: `scale(${isZoomed ? 2 : 1})`,
+            transformOrigin: `${imagePosition.x}% ${imagePosition.y}%`,
+          }}
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
@@ -76,7 +134,7 @@ function ProcessSectionBlock({
           {section.heading}
         </h3>
 
-        <p className="font-rounded text-sm leading-7 text-[#dad5bf]">
+        <p className="font-rounded text-sm leading-7 text-[#dad5bf] text-justify">
           {section.text}
         </p>
       </div>
@@ -147,13 +205,13 @@ function ProjectProcessPage({
           Final Outcome
         </h3>
 
-        <p className="mb-8 font-rounded text-sm leading-7 text-[#dad5bf]">
+        <p className="mb-8 font-rounded text-sm leading-7 text-[#dad5bf] text-justify">
           {processPage.wrapUp}
         </p>
 
         {/* Additional final-product images */}
         {processPage.finalImages && processPage.finalImages.length > 0 ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4">
             {processPage.finalImages.map((image, index) => (
               <ProcessImage
                 key={`${image.src}-${index}`}

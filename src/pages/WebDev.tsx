@@ -45,7 +45,6 @@ const projects: Project[] = [
     screenshot: {
         src: projectPathImage('SIDA Landing Page.png'),
         alt: 'Screenshot of the Student Independent Designers and Artists website landing page',
-        caption: 'The landing page of the Student Independent Designers and Artists website.',
     },
   },
   {
@@ -83,7 +82,6 @@ const projects: Project[] = [
     screenshot: {
         src: projectPathImage('FCST Screenshot.jpg'),
         alt: 'Screenshot of the Fundamental Computer Skills Tutor website',
-        caption: 'The Fundamental Computer Skills Tutor website interface.',
     },
   },
   {
@@ -105,7 +103,6 @@ const projects: Project[] = [
     screenshot: {
         src: projectPathImage('VR App Screenshot.png'),
         alt: 'Screenshot of the web VR path prediction website',
-        caption: 'The web VR path prediction website interface.',
     },
   },
   {
@@ -128,7 +125,6 @@ const projects: Project[] = [
     screenshot: {
         src: projectPathImage('Portfolio Screenshot.png'),
         alt: 'Screenshot of the Digital Portfolio website',
-        caption: 'The Digital Portfolio interface.',
     },
   },
 ]

@@ -46,25 +46,25 @@ const motionProjects: Project[] = [
 
       section1: {
         heading: 'Initial Concept & Direction',
-        text: 'Add 2–3 sentences discussing your initial brainstorming, project goals, and the conceptual or technical challenge you wanted to address.',
-        // image: projectPathImage('Pinesbarrow Process 01.jpg'),
-        // imageAlt: 'Initial sketches or visual planning',
+        text: 'The primary focus of this project was learning to mimic a stop-motion aesthetic using scanned graphics, textures, and effects. The goal was to create a countdown animation that felt like it was made with physical materials and traditional stop-motion techniques. To add to this effect, I decided to hand-draw my graphics in ink pen and then scan them in digitally.',
+        image: projectPathImage('Pinesbarrow Sketches.png'),
+        imageAlt: 'Ink pen sketches that were scanned in for the animation graphics.',
       },
 
       section2: {
         heading: 'Creative Decisions & Development',
-        text: 'Add 2–3 sentences describing a significant creative decision that changed or refined the direction of the project.',
-        // image: projectPathImage('Pinesbarrow Process 02.jpg'),
-        // imageAlt: 'A development-stage image showing the creative decision',
+        text: 'To create the countdown numbers, I wanted to composite various scraps of newspaper clippings and posters to help sell the stop motion aesthetic while keeping them distinct and legible on the backgorund graphics. I wasn\'t finding many newspaper and poster resources online that I was happy with so I decided to create my own using Affinity Photo. This offered me a chance to emphasize the underlying narrative that the animation was portraying by hiding subtle clues in the newspaper clippings and missing persons posters. ',
+        image: projectPathImage('Pinesbarrow Posters.png'),
+        imageAlt: 'Some of the posters and news clippings that were developed to build the countdown numbers',
       },
 
-      wrapUp: 'Add one concluding sentence describing the completed project and the outcome of your creative process.',
+      wrapUp: 'Overall I was very happy with the final visual direction that I was able to achieve with this project, creating a layered and detailed world that emphasized the stop-motion aesthetic I was aiming for, and the final animation was accepted into the Houghton University 36th Annual Juried Student Exhibition.',
 
       finalImages: [
-        // {
-        //   src: projectPathImage('Pinesbarrow Final Still 01.jpg'),
-        //   alt: 'A still from the completed countdown animation',
-        // },
+        {
+          src: projectPathImage('Pinesbarrow Countdown End.jpg'),
+          alt: 'A still from the end of the countdown animation',
+        },
       ],
     },
   },
@@ -83,25 +83,25 @@ const motionProjects: Project[] = [
 
       section1: {
         heading: 'Initial Concept & Direction',
-        text: 'Add 2–3 sentences discussing your initial brainstorming, project goals, and the conceptual or technical challenge you wanted to address.',
-        // image: projectPathImage('Pinesbarrow Process 01.jpg'),
-        // imageAlt: 'Initial sketches or visual planning',
+        text: 'The goal of this project was to brainstorm a concept for a hypothetical show and create a short trailer for it. Inspired by horror/mystery shows like The Outsider and True Detective, as well as exerimental analog horror projects, I envisioned a psychological horror show exploring the mysterious events of the small isolated town of Pinesbarrow (A town I first introduced in my Pinesbarrow Countdown animation). I started by creating a moodboard to establish the visual identity of the trailer, with high contrast black on red and CRT-TV and VHS style distortions. ',
+        image: projectPathImage('BloodBarrow_MoodBoard.jpg'),
+        imageAlt: 'Initial moodboard used for establishing the visual direction of the project',
       },
 
       section2: {
         heading: 'Creative Decisions & Development',
-        text: 'Add 2–3 sentences describing a significant creative decision that changed or refined the direction of the project.',
-        // image: projectPathImage('Pinesbarrow Process 02.jpg'),
-        // imageAlt: 'A development-stage image showing the creative decision',
+        text: 'During the development of the animation, I wanted to bring in my video elements and graphics with ink-like transitions to emphasize the ominous tone of the trailer. To achieve this effect, I used a combination of video footage of ink spills, track mattes, and effects to bring graphics in and out smoothly while keeping enough detail to be visually understandable.',
+        image: projectPathImage('Bloodbarrow Trailer Ink.jpg'),
+        imageAlt: 'A still showing the ink transition mid fade from the trailer animation',
       },
 
-      wrapUp: 'Add one concluding sentence describing the completed project and the outcome of your creative process.',
+      wrapUp: 'I am a huge fan of textured retro-technology aesthetics, and I was very happy with the final visual direction I was able to achieve with this project exploring VHS and CRT-TV style distortions to sell the ominous tone of the trailer and show.',
 
       finalImages: [
-        // {
-        //   src: projectPathImage('Pinesbarrow Final Still 01.jpg'),
-        //   alt: 'A still from the completed countdown animation',
-        // },
+        {
+          src: projectPathImage('Bloodbarrow Trailer Devil.jpg'),
+          alt: 'A still from the completed trailer animation showing a devil character',
+        },
       ],
     },
   },
