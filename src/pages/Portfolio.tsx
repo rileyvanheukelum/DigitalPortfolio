@@ -329,6 +329,56 @@ const allProjects = [
   ...sketchbookProjects,
 ]
 
+// Prevent the same media from being requested multiple times.
+const preloadedMedia = new Set<string>()
+
+// Keep video elements alive while their metadata loads.
+const videoPreloaders: HTMLVideoElement[] = []
+
+export function preloadPortfolioMedia() {
+  allProjects.forEach((project) => {
+    // Preload project thumbnails.
+    if (project.thumbnail && !preloadedMedia.has(project.thumbnail)) {
+      preloadedMedia.add(project.thumbnail)
+
+      const image = new Image()
+      image.src = project.thumbnail
+    }
+
+    // Preload full-resolution images for image projects.
+    if (project.type === 'image') {
+      const images = [
+        project.media,
+        ...(project.additionalMedia?.map((item) => item.media) ?? []),
+      ]
+
+      images.forEach((src) => {
+        if (!preloadedMedia.has(src)) {
+          preloadedMedia.add(src)
+
+          const image = new Image()
+          image.src = src
+        }
+      })
+    }
+
+    // Load video metadata without intentionally downloading
+    // the entire video file.
+    if (project.type === 'video' && project.preview) {
+      if (!preloadedMedia.has(project.preview)) {
+        preloadedMedia.add(project.preview)
+
+        const video = document.createElement('video')
+        video.preload = 'metadata'
+        video.src = project.preview
+        video.load()
+
+        videoPreloaders.push(video)
+      }
+    }
+  })
+}
+
 function ProjectSection({
   id,
   title,
