@@ -4,6 +4,7 @@ import contactDescriptionMonitor from '../assets/Contact Description Frame.svg'
 import contactDescriptionMonitorMobile from '../assets/Contact Description Frame Mobile.svg'
 import contactFormFrame from '../assets/Contact Form Frame.svg'
 import longEnterButton from '../assets/Long Enter Button.svg'
+import { MonitorDial } from '../components/ui/MonitorControls'
 
 function Contact() {
   const [state, handleSubmit] = useForm('xdekppyv')
@@ -1164,6 +1165,25 @@ function Contact() {
               "
               draggable="false"
             />
+
+            {/* ====================================================
+                INTERACTIVE MONITOR DIALS
+                ==================================================== */}
+
+            {/* Left dial */}
+            <div className="absolute bottom-[2%] left-[57.7%] z-50 w-[10%]">
+              <MonitorDial label="Left monitor dial" className="w-full" />
+            </div>
+
+            {/* Center dial */}
+            <div className="absolute bottom-[2%] left-[72%] z-50 w-[10%]">
+              <MonitorDial label="Center monitor dial" className="w-full" />
+            </div>
+
+            {/* Right dial */}
+            <div className="absolute bottom-[2%] left-[86.3%] z-50 w-[10%]">
+              <MonitorDial label="Right monitor dial" className="w-full" />
+            </div>
           </div>
         </div>
       </section>

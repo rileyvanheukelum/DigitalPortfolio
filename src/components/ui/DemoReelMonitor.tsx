@@ -65,7 +65,7 @@ function DemoReelMonitor({
             inset-0
             overflow-hidden
             rounded-[clamp(10px,1.5cqw,15px)]
-            bg-[#51483f]
+            bg-[#5c534b]
           "
         >
           {/* ========================================================

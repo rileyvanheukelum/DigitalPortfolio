@@ -145,6 +145,7 @@ function Home() {
               flex
               max-h-[95vh]
               max-w-[95vw]
+              flex-col
               items-center
               justify-center
             "
@@ -157,11 +158,26 @@ function Home() {
               playsInline
               preload="metadata"
               className="
-                max-h-[90vh]
+                max-h-[85vh]
                 max-w-[92vw]
                 object-contain
               "
             />
+
+            {/* Audio credit */}
+            <p
+              className="
+                mt-3
+                text-center
+                font-mono
+                text-[10px]
+                tracking-[0.12em]
+                text-[#dad5bf]/70
+                sm:text-xs
+              "
+            >
+              MUSIC BY KARL CASEY @ WHITE BAT AUDIO
+            </p>
 
             {/* Close button */}
             <button

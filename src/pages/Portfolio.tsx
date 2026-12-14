@@ -15,6 +15,7 @@ type ProjectMedia = {
   type: 'image' | 'video'
   alt: string
   thumbnail?: string
+  preview?: string
 }
 
 type Project = {
@@ -136,12 +137,14 @@ const motionProjects: Project[] = [
     additionalMedia: [
       {
         media: projectPathFullVideo('Exposure Triangle_Full.mp4'),
+        preview: projectPathPreviewVideo('Exposure Triangle_Preview.mp4'),
         type: 'video',
         alt: 'Exposure Triangle Title Card',
         thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Exposure Triangle.jpg`,
       },
       {
         media: projectPathFullVideo('Flipbook_Full.mp4'),
+        preview: projectPathPreviewVideo('Flipbook_Preview.mp4'),
         type: 'video',
         alt: 'Bouncing Ball Flipbook',
         thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Flipbook.jpg`,
@@ -209,11 +212,13 @@ const designProjects: Project[] = [
         media: projectPathImage('Cosmic Harbor.jpg'),
         type: 'image',
         alt: 'A boat flying away from a cosmic harbor in space',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Cosmic Harbor.jpg`,
       },
       {
         media: projectPathImage('Astral Roadway.jpg'),
         type: 'image',
         alt: 'An impossibly long space road bridging the gap between two planets',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Astral Roadway.jpg`,
       },
     ],
   },
@@ -286,26 +291,31 @@ const sketchbookProjects: Project[] = [
         media: projectPathImage('Man Portrait.jpeg'),
         type: 'image',
         alt: 'Portrait of a man',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Man Portrait.jpeg`,
       },
       {
         media: projectPathImage('The Grabber.jpeg'),
         type: 'image',
         alt: 'Ethan Hawke as The Grabber',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/The Grabber.jpeg`,
       },
       {
         media: projectPathImage('Oppenheimer.jpeg'),
         type: 'image',
         alt: 'Cillian Murphy as J. Robert Oppenheimer',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Oppenheimer.jpeg`,
       },
       {
         media: projectPathImage('Fisherman.jpeg'),
         type: 'image',
         alt: 'An elderly fisherman',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Fisherman.jpeg`,
       },
       {
         media: projectPathImage('Chef Slowik.jpeg'),
         type: 'image',
         alt: 'Ralph Fiennes as Chef Julian Slowik',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Chef Slowik.jpeg`,
       },
     ],
   },
@@ -321,27 +331,22 @@ const sketchbookProjects: Project[] = [
         media: projectPathImage('Woman in Dress.jpeg'),
         type: 'image',
         alt: 'Woman in a dress',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Woman in Dress.jpeg`,
       },
       {
         media: projectPathImage('Man in Suit.jpeg'),
         type: 'image',
         alt: 'Man in a suit and fedora',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Man in Suit.jpeg`,
       },
       {
         media: projectPathImage('Pinstripe Suit.jpeg'),
         type: 'image',
         alt: 'Man in a pinstripe suit',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Pinstripe Suit.jpeg`,
       },
     ],
   },
-  // {
-  //   title: 'Hands',
-  //   description: 'Two sketches of hands drawn from life, one in a relaxed semi-open pose and the other in mid-snap. Used to practice 3D form, shading, and hand anatomy.',
-  //   media: projectPathImage('Hands.jpeg'),
-  //   type: 'image',
-  //   alt: 'Hands Sketch',
-  //   blurBackground: true,
-  // },
 ]
 
 const allProjects = [
