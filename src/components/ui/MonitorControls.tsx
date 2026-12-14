@@ -2,7 +2,8 @@
 import { useRef, useState } from 'react'
 
 import buttonAsset from '../../assets/Button.svg'
-import dialAsset from '../../assets/Dial.svg'
+import dialTopAsset from '../../assets/Dial Top.svg'
+import dialBottomAsset from '../../assets/Dial Bottom.svg'
 import horizontalSliderAsset from '../../assets/Horizontal Slider.svg'
 import horizontalSliderHeadAsset from '../../assets/Horizontal Slider Head.svg'
 import verticalSliderAsset from '../../assets/Vertical Slider.svg'
@@ -245,17 +246,165 @@ export function MonitorDial({
   className = '',
   label,
 }: ControlProps) {
+  const [rotation, setRotation] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
+
+  const dialRef = useRef<HTMLDivElement>(null)
+  const lastPointerAngle = useRef(0)
+
+  // Find the pointer's angle relative to the dial's center.
+  const getPointerAngle = (clientX: number, clientY: number) => {
+    const dial = dialRef.current
+    if (!dial) return 0
+
+    const rect = dial.getBoundingClientRect()
+
+    const centerX = rect.left + rect.width / 2
+    const centerY = rect.top + rect.height * 0.428
+
+    return Math.atan2(
+      clientY - centerY,
+      clientX - centerX
+    ) * (180 / Math.PI)
+  }
+
+  const handlePointerDown = (
+    event: React.PointerEvent<HTMLButtonElement>
+  ) => {
+    event.preventDefault()
+    event.currentTarget.setPointerCapture(event.pointerId)
+
+    lastPointerAngle.current = getPointerAngle(
+      event.clientX,
+      event.clientY
+    )
+
+    setIsDragging(true)
+  }
+
+  const handlePointerMove = (
+    event: React.PointerEvent<HTMLButtonElement>
+  ) => {
+    if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+      return
+    }
+
+    const currentAngle = getPointerAngle(
+      event.clientX,
+      event.clientY
+    )
+
+    let angleDifference = currentAngle - lastPointerAngle.current
+
+    // Prevent jumps when crossing the -180/180 degree boundary.
+    if (angleDifference > 180) angleDifference -= 360
+    if (angleDifference < -180) angleDifference += 360
+
+    setRotation((current) => current + angleDifference)
+
+    lastPointerAngle.current = currentAngle
+  }
+
+  const handlePointerUp = () => {
+    setIsDragging(false)
+  }
+
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>
+  ) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      setRotation((current) => current + 5)
+    }
+
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
+      event.preventDefault()
+      setRotation((current) => current - 5)
+    }
+  }
+
   return (
     <div
-      role="img"
-      aria-label={label}
-      className={`relative ${className}`}
+      ref={dialRef}
+      className={`relative mx-auto aspect-[79.2/92.47] w-full max-w-[70px] sm:max-w-[110px] md:max-w-none ${className}`}
     >
+      {/* Stationary dial base */}
       <img
-        src={dialAsset}
+        src={dialBottomAsset}
         alt=""
         draggable={false}
-        className="pointer-events-none block h-full w-full select-none"
+        className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none"
+      />
+
+      {/* Rotating dial face and pointer */}
+      <button
+        type="button"
+        aria-label={`${label}. Drag to rotate. Use the arrow keys for fine adjustments.`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onLostPointerCapture={handlePointerUp}
+        onKeyDown={handleKeyDown}
+        className={`absolute z-[1] cursor-grab touch-none border-0 bg-transparent p-0 ${
+          isDragging ? 'cursor-grabbing' : ''
+        }`}
+        style={{
+          left: '50%',
+          top: '42.8%',
+          width: '51%',
+          aspectRatio: '44.67 / 58.16',
+          transform: `translate(-50%, -61.6%) rotate(${rotation}deg)`,
+          transformOrigin: '50% 61.6%',
+          transition: isDragging ? 'none' : 'transform 160ms ease-out',
+        }}
+      >
+        <img
+          src={dialTopAsset}
+          alt=""
+          draggable={false}
+          className="pointer-events-none block h-full w-full select-none"
+        />
+      </button>
+
+      {/* Fixed curved highlight and shadow strokes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute z-[2] rounded-full"
+        style={{
+          left: '50%',
+          top: '42.8%',
+          width: '51%',
+          aspectRatio: '1',
+          transform: 'translate(-50%, -50%)',
+
+          // Create a narrow ring rather than filling the entire circle.
+          background: `
+            conic-gradient(
+              from -90deg,
+              #b5b29f -0deg 180deg,
+              transparent 90deg 180deg,
+              #5c534b 180deg 360deg,
+              transparent 270deg 360deg
+            )
+          `,
+
+          // Cut out the center to leave only the outer stroke.
+          mask: `
+            radial-gradient(
+              farthest-side,
+              transparent calc(100% - 3px),
+              #000 calc(100% - 1px)
+            )
+          `,
+          WebkitMask: `
+            radial-gradient(
+              farthest-side,
+              transparent calc(100% - 3px),
+              #000 calc(100% - 1px)
+            )
+          `,
+        }}
       />
     </div>
   )

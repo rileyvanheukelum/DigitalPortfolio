@@ -15,6 +15,7 @@ type ProjectMedia = {
   type: 'image' | 'video'
   alt: string
   thumbnail?: string
+  preview?: string
 }
 
 type Project = {
@@ -136,12 +137,14 @@ const motionProjects: Project[] = [
     additionalMedia: [
       {
         media: projectPathFullVideo('Exposure Triangle_Full.mp4'),
+        preview: projectPathPreviewVideo('Exposure Triangle_Preview.mp4'),
         type: 'video',
         alt: 'Exposure Triangle Title Card',
         thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Exposure Triangle.jpg`,
       },
       {
         media: projectPathFullVideo('Flipbook_Full.mp4'),
+        preview: projectPathPreviewVideo('Flipbook_Preview.mp4'),
         type: 'video',
         alt: 'Bouncing Ball Flipbook',
         thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Flipbook.jpg`,
@@ -197,6 +200,29 @@ const designProjects: Project[] = [
     thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Paranoia.jpg`,
   },
   {
+    title: 'Astral Journeys',
+    description:
+      'A set of three images depicting traditional forms of a travel (trains, boats, and cars) trasposed impossiblly into an outer-space environment. These images were composited in Photoshop using primarily self photographed elements',
+    media: projectPathImage('Quantum Engine.jpg'),
+    type: 'image',
+    alt: 'A train traveling out of a wormhole in space',
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Quantum Engine.jpg`,
+    additionalMedia: [
+      {
+        media: projectPathImage('Cosmic Harbor.jpg'),
+        type: 'image',
+        alt: 'A boat flying away from a cosmic harbor in space',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Cosmic Harbor.jpg`,
+      },
+      {
+        media: projectPathImage('Astral Roadway.jpg'),
+        type: 'image',
+        alt: 'An impossibly long space road bridging the gap between two planets',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Astral Roadway.jpg`,
+      },
+    ],
+  },
+  {
     title: 'Ray-Ban Meta Glasses Advertisement',
     description: 'A fake advertisement for Meta-Ray Ban AI glasses, critiquing the threat to privacy that they represent. This project was creating in Photoshop in collaboration with James Adenuga.',
     media: projectPathImage('MetaRayban.jpg'),
@@ -228,27 +254,27 @@ const designProjects: Project[] = [
     alt: 'Polaroid Illustration',
     thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Polaroid Illustration.png`,
   },
-  {
-    title: 'AEE Warning Posters',
-    description:
-      'A set of three analog horror inspired warning posters featuring an NES controller, a kitchen pan, and an office desk. Each poster combines 3D models styled with toon shaders and 2D graphic elements to create a cohesive visual series.',
-    media: projectPathImage('AAE Warning 1.jpg'),
-    type: 'image',
-    alt: 'AEE Warning Poster 1 featuring an NES controller',
-    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/AAE Warning 1.jpg`,
-    additionalMedia: [
-      {
-        media: projectPathImage('AAE Warning 2.jpg'),
-        type: 'image',
-        alt: 'AEE Warning Poster 2 featuring a kitchen pan',
-      },
-      {
-        media: projectPathImage('AAE Warning 3.jpg'),
-        type: 'image',
-        alt: 'AEE Warning Poster 3 featuring an office desk',
-      },
-    ],
-  }
+  // {
+  //   title: 'AEE Warning Posters',
+  //   description:
+  //     'A set of three analog horror inspired warning posters featuring an NES controller, a kitchen pan, and an office desk. Each poster combines 3D models styled with toon shaders and 2D graphic elements to create a cohesive visual series.',
+  //   media: projectPathImage('AAE Warning 1.jpg'),
+  //   type: 'image',
+  //   alt: 'AEE Warning Poster 1 featuring an NES controller',
+  //   thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/AAE Warning 1.jpg`,
+  //   additionalMedia: [
+  //     {
+  //       media: projectPathImage('AAE Warning 2.jpg'),
+  //       type: 'image',
+  //       alt: 'AEE Warning Poster 2 featuring a kitchen pan',
+  //     },
+  //     {
+  //       media: projectPathImage('AAE Warning 3.jpg'),
+  //       type: 'image',
+  //       alt: 'AEE Warning Poster 3 featuring an office desk',
+  //     },
+  //   ],
+  // }
 ]
 
 const sketchbookProjects: Project[] = [
@@ -265,26 +291,31 @@ const sketchbookProjects: Project[] = [
         media: projectPathImage('Man Portrait.jpeg'),
         type: 'image',
         alt: 'Portrait of a man',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Man Portrait.jpeg`,
       },
       {
         media: projectPathImage('The Grabber.jpeg'),
         type: 'image',
         alt: 'Ethan Hawke as The Grabber',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/The Grabber.jpeg`,
       },
       {
         media: projectPathImage('Oppenheimer.jpeg'),
         type: 'image',
         alt: 'Cillian Murphy as J. Robert Oppenheimer',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Oppenheimer.jpeg`,
       },
       {
         media: projectPathImage('Fisherman.jpeg'),
         type: 'image',
         alt: 'An elderly fisherman',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Fisherman.jpeg`,
       },
       {
         media: projectPathImage('Chef Slowik.jpeg'),
         type: 'image',
         alt: 'Ralph Fiennes as Chef Julian Slowik',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Chef Slowik.jpeg`,
       },
     ],
   },
@@ -300,27 +331,22 @@ const sketchbookProjects: Project[] = [
         media: projectPathImage('Woman in Dress.jpeg'),
         type: 'image',
         alt: 'Woman in a dress',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Woman in Dress.jpeg`,
       },
       {
         media: projectPathImage('Man in Suit.jpeg'),
         type: 'image',
         alt: 'Man in a suit and fedora',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Man in Suit.jpeg`,
       },
       {
         media: projectPathImage('Pinstripe Suit.jpeg'),
         type: 'image',
         alt: 'Man in a pinstripe suit',
+        thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Pinstripe Suit.jpeg`,
       },
     ],
   },
-  // {
-  //   title: 'Hands',
-  //   description: 'Two sketches of hands drawn from life, one in a relaxed semi-open pose and the other in mid-snap. Used to practice 3D form, shading, and hand anatomy.',
-  //   media: projectPathImage('Hands.jpeg'),
-  //   type: 'image',
-  //   alt: 'Hands Sketch',
-  //   blurBackground: true,
-  // },
 ]
 
 const allProjects = [
@@ -369,7 +395,7 @@ function Portfolio() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#dedcc4]">
+    <main className="min-h-screen overflow-x-hidden bg-[#dad5bf]">
       <div className="mx-auto w-full max-w-[1800px] px-0 pt-8 md:px-10 lg:px-16">
         <div className="min-w-0 px-6 py-0 sm:px-10 lg:px-14">
 
@@ -407,7 +433,7 @@ function Portfolio() {
                   border border-[#8c8174] bg-[#e3dfca]
                   px-3 py-3 font-mono text-xs
                   transition-colors
-                  hover:bg-[#f0edda] hover:text-[#dedcc4]
+                  hover:bg-[#f0edda] hover:text-[#dad5bf]
                   focus-visible:outline-2 focus-visible:outline-offset-2
                   focus-visible:outline-[#302b27]
                 "
@@ -416,7 +442,7 @@ function Portfolio() {
                   <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 01
                   </span>
-                  <span className="font-rounded text-[14px]">MOTION GRAPHICS</span>
+                  <span className="font-rounded-bold text-[14px]">MOTION GRAPHICS</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>
@@ -428,7 +454,7 @@ function Portfolio() {
                   border border-[#8c8174] bg-[#e3dfca]
                   px-3 py-3 font-mono text-xs
                   transition-colors
-                  hover:bg-[#f0edda] hover:text-[#dedcc4]
+                  hover:bg-[#f0edda] hover:text-[#dad5bf]
                   focus-visible:outline-2 focus-visible:outline-offset-2
                   focus-visible:outline-[#302b27]
                 "
@@ -437,7 +463,7 @@ function Portfolio() {
                   <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 02
                   </span>
-                  <span className="font-rounded text-[14px]">DESIGN</span>
+                  <span className="font-rounded-bold text-[14px]">DESIGN</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>
@@ -449,7 +475,7 @@ function Portfolio() {
                   border border-[#8c8174] bg-[#e3dfca]
                   px-3 py-3 font-mono text-xs
                   transition-colors
-                  hover:bg-[#f0edda] hover:text-[#dedcc4]
+                  hover:bg-[#f0edda] hover:text-[#dad5bf]
                   focus-visible:outline-2 focus-visible:outline-offset-2
                   focus-visible:outline-[#302b27]
                 "
@@ -458,7 +484,7 @@ function Portfolio() {
                   <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 03
                   </span>
-                  <span className="font-rounded text-[14px]">SKETCHBOOK</span>
+                  <span className="font-rounded-bold text-[14px]">SKETCHBOOK</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>

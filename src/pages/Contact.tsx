@@ -4,12 +4,13 @@ import contactDescriptionMonitor from '../assets/Contact Description Frame.svg'
 import contactDescriptionMonitorMobile from '../assets/Contact Description Frame Mobile.svg'
 import contactFormFrame from '../assets/Contact Form Frame.svg'
 import longEnterButton from '../assets/Long Enter Button.svg'
+import { MonitorDial } from '../components/ui/MonitorControls'
 
 function Contact() {
   const [state, handleSubmit] = useForm('xdekppyv')
 
   return (
-    <main className="bg-[#dedcc4] pt-[2vh] pb-[2vh]">
+    <main className="bg-[#dad5bf] pt-[2vh] pb-[2vh]">
       {/* ==========================================================
           CONTACT MONITORS
           ========================================================== */}
@@ -62,12 +63,12 @@ function Contact() {
                   flex-col
                   px-[7%]
                   py-[6%]
-                  text-[#dedcc4]
+                  text-[#dad5bf]
                 "
               >
                 <p
                   className="
-                    font-rounded
+                    font-rounded-bold
                     text-[clamp(10px,2.8cqw,17px)]
                     font-bold
                     uppercase
@@ -98,10 +99,10 @@ function Contact() {
                   className="
                     mt-[5%]
                     max-w-[100%]
-                    font-rounded
+                    font-rounded-bold
                     text-[clamp(8px,2.6cqw,30px)]
                     leading-[1.4]
-                    text-[#dedcc4]/75
+                    text-[#dad5bf]/75
 
                     min-[1024px]:text-[clamp(10px,2.7cqw,19px)]
                   "
@@ -246,7 +247,7 @@ function Contact() {
                         justify-center
                         gap-[3%]
                         pb-[4%]
-                        font-rounded
+                        font-rounded-bold
                         text-[clamp(10px,2vw,17px)]
                         font-bold
                         uppercase
@@ -449,7 +450,7 @@ function Contact() {
                         justify-center
                         gap-[3%]
                         pb-[4%]
-                        font-rounded
+                        font-rounded-bold
                         text-[clamp(10px,2vw,17px)]
                         font-bold
                         uppercase
@@ -622,7 +623,7 @@ function Contact() {
                       justify-center
                       px-[6%]
                       text-center
-                      text-[#dedcc4]
+                      text-[#dad5bf]
                     "
                   >
                     <div
@@ -651,10 +652,10 @@ function Contact() {
                       className="
                         mt-[4%]
                         max-w-[70%]
-                        font-rounded
+                        font-rounded-bold
                         text-[clamp(10px,1.9cqw,16px)]
                         leading-relaxed
-                        text-[#dedcc4]/70
+                        text-[#dad5bf]/70
                       "
                     >
                       Thanks for reaching out. I'll get back to you as
@@ -672,7 +673,7 @@ function Contact() {
                       flex-col
                       px-[5%]
                       py-[4%]
-                      text-[#dedcc4]
+                      text-[#dad5bf]
                     "
                   >
                     {/* ----------------------------------------------
@@ -681,7 +682,7 @@ function Contact() {
                     <div className="mb-[2.5%]">
                       <p
                         className="
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(8px,1.6cqw,13px)]
                           font-bold
                           uppercase
@@ -716,7 +717,7 @@ function Contact() {
                           className="
                             mb-[1.5%]
                             block
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(8px,1.5cqw,12px)]
                             font-bold
                             uppercase
@@ -741,12 +742,12 @@ function Contact() {
                             border-[#9c9989]
                             bg-[#302b27]
                             px-[3%]
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(9px,1.7cqw,14px)]
-                            text-[#dedcc4]
+                            text-[#dad5bf]
                             outline-none
                             placeholder:text-[#9c9989]/70
-                            focus:border-[#dedcc4]
+                            focus:border-[#dad5bf]
                             focus:bg-[#3b342f]
                           "
                         />
@@ -757,7 +758,7 @@ function Contact() {
                           errors={state.errors}
                           className="
                             mt-1
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(7px,1.2cqw,10px)]
                             text-[#d59a8f]
                           "
@@ -771,7 +772,7 @@ function Contact() {
                           className="
                             mb-[1.5%]
                             block
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(8px,1.5cqw,12px)]
                             font-bold
                             uppercase
@@ -796,12 +797,12 @@ function Contact() {
                             border-[#9c9989]
                             bg-[#302b27]
                             px-[3%]
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(9px,1.7cqw,14px)]
-                            text-[#dedcc4]
+                            text-[#dad5bf]
                             outline-none
                             placeholder:text-[#9c9989]/70
-                            focus:border-[#dedcc4]
+                            focus:border-[#dad5bf]
                             focus:bg-[#3b342f]
                           "
                         />
@@ -812,7 +813,7 @@ function Contact() {
                           errors={state.errors}
                           className="
                             mt-1
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(7px,1.2cqw,10px)]
                             text-[#d59a8f]
                           "
@@ -829,7 +830,7 @@ function Contact() {
                         className="
                           mb-[1.5%]
                           block
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(8px,1.5cqw,12px)]
                           font-bold
                           uppercase
@@ -853,12 +854,12 @@ function Contact() {
                           border-[#9c9989]
                           bg-[#302b27]
                           px-[2%]
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(9px,1.7cqw,14px)]
-                          text-[#dedcc4]
+                          text-[#dad5bf]
                           outline-none
                           placeholder:text-[#9c9989]/70
-                          focus:border-[#dedcc4]
+                          focus:border-[#dad5bf]
                           focus:bg-[#3b342f]
                         "
                       />
@@ -869,7 +870,7 @@ function Contact() {
                         errors={state.errors}
                         className="
                           mt-1
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(7px,1.2cqw,10px)]
                           text-[#d59a8f]
                         "
@@ -885,7 +886,7 @@ function Contact() {
                         className="
                           mb-[1.5%]
                           block
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(8px,1.5cqw,12px)]
                           font-bold
                           uppercase
@@ -911,13 +912,13 @@ function Contact() {
                           bg-[#302b27]
                           px-[2%]
                           py-[2%]
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(9px,1.7cqw,14px)]
                           leading-relaxed
-                          text-[#dedcc4]
+                          text-[#dad5bf]
                           outline-none
                           placeholder:text-[#9c9989]/70
-                          focus:border-[#dedcc4]
+                          focus:border-[#dad5bf]
                           focus:bg-[#3b342f]
                         "
                       />
@@ -928,7 +929,7 @@ function Contact() {
                         errors={state.errors}
                         className="
                           mt-1
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(7px,1.2cqw,10px)]
                           text-[#d59a8f]
                         "
@@ -945,7 +946,7 @@ function Contact() {
                         bottom-[4%]
                         right-[5%]
                         max-w-[42%]
-                        font-rounded
+                        font-rounded-bold
                         text-right
                         text-[clamp(7px,1.2cqw,10px)]
                         leading-tight
@@ -1076,7 +1077,7 @@ function Contact() {
                         items-center
                         justify-center
                         pb-[4%]
-                        font-rounded
+                        font-rounded-bold
                         text-[clamp(9px,1.8cqw,15px)]
                         font-bold
                         uppercase
@@ -1164,6 +1165,25 @@ function Contact() {
               "
               draggable="false"
             />
+
+            {/* ====================================================
+                INTERACTIVE MONITOR DIALS
+                ==================================================== */}
+
+            {/* Left dial */}
+            <div className="absolute bottom-[2%] left-[57.7%] z-50 w-[10%]">
+              <MonitorDial label="Left monitor dial" className="w-full" />
+            </div>
+
+            {/* Center dial */}
+            <div className="absolute bottom-[2%] left-[72%] z-50 w-[10%]">
+              <MonitorDial label="Center monitor dial" className="w-full" />
+            </div>
+
+            {/* Right dial */}
+            <div className="absolute bottom-[2%] left-[86.3%] z-50 w-[10%]">
+              <MonitorDial label="Right monitor dial" className="w-full" />
+            </div>
           </div>
         </div>
       </section>

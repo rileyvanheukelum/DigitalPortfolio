@@ -11,7 +11,7 @@ import WebDev from './pages/WebDev'
 
 function App() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#dedcc4]">
+    <div className="flex min-h-screen flex-col bg-[#dad5bf]">
       <Header />
 
       <main className="flex-1">
