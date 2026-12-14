@@ -53,7 +53,6 @@ function PortfolioCRT({
 
   const cardRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const backgroundVideoRef = useRef<HTMLVideoElement>(null)
   const bootVideoRef = useRef<HTMLVideoElement>(null)
 
   // Combine the primary media with any additional media.
@@ -149,31 +148,19 @@ function PortfolioCRT({
   // This also handles switching between carousel items while hovered.
   useEffect(() => {
     const video = videoRef.current
-    const backgroundVideo = backgroundVideoRef.current
 
-    if (isHovered && activeMedia.type === 'video') {
-      if (video) {
-        video.currentTime = 0
+    if (isHovered && activeMedia.type === 'video' && video) {
+      video.currentTime = 0
 
-        void video.play().catch((error) => {
-          console.error(`Could not play preview for "${title}"`, error)
-        })
-      }
-
-      if (blurBackground && backgroundVideo) {
-        backgroundVideo.currentTime = 0
-
-        void backgroundVideo.play().catch(() => {
-          // The foreground preview can still play if this fails.
-        })
-      }
+      void video.play().catch((error) => {
+        console.error(`Could not play preview for "${title}"`, error)
+      })
     }
 
     return () => {
       video?.pause()
-      backgroundVideo?.pause()
     }
-  }, [activeIndex, isHovered, activeMedia.type, activeMedia.media, blurBackground, title])
+  }, [activeIndex, isHovered, activeMedia.type, activeMedia.media, title])
 
   const handleMouseEnter = () => {
     setIsHovered(true)
@@ -184,18 +171,17 @@ function PortfolioCRT({
     setIsPlaying(false)
 
     const video = videoRef.current
-    const backgroundVideo = backgroundVideoRef.current
 
     if (video) {
       video.pause()
       video.currentTime = 0
     }
-
-    if (backgroundVideo) {
-      backgroundVideo.pause()
-      backgroundVideo.currentTime = 0
-    }
   }
+
+  useEffect(() => {
+    setActiveIndex(0)
+    setIsPlaying(false)
+  }, [title])
 
   // Move to the previous media item.
   const handlePrevious = () => {
@@ -286,9 +272,9 @@ function PortfolioCRT({
               >
                 {activeMedia.type === 'image' ? (
                   <img
-                    src={activeMedia.media}
+                    src={activeMedia.thumbnail ?? activeMedia.media}
                     alt=""
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                     className="
                       absolute inset-0 h-full w-full
@@ -301,6 +287,8 @@ function PortfolioCRT({
                     <img
                       src={activeMedia.thumbnail}
                       alt=""
+                      loading="lazy"
+                      decoding="async"
                       className="
                         absolute inset-0 h-full w-full
                         object-cover blur-md opacity-90
@@ -343,7 +331,7 @@ function PortfolioCRT({
                     muted
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     onPlaying={() => setIsPlaying(true)}
                     onPause={() => setIsPlaying(false)}
                     onError={() => setIsPlaying(false)}

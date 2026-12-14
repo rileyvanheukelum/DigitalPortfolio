@@ -1,5 +1,5 @@
-import leftSidebar from '../assets/About Me Left Sidebar.svg'
-import rightSidebar from '../assets/About Me Right Sidebar.svg'
+// import leftSidebar from '../assets/About Me Left Sidebar.svg'
+// import rightSidebar from '../assets/About Me Right Sidebar.svg'
 
 import AboutSelfPortrait from '../components/ui/AboutSelfPortrait'
 import AboutProfile from '../components/ui/AboutProfile'
@@ -53,7 +53,7 @@ function About() {
           </div>
 
           {/* LEFT SIDEBAR — does not affect section height */}
-          <div className="pointer-events-none absolute left-0 top-0 z-0 hidden h-full min-[1500px]:block">
+          {/* <div className="pointer-events-none absolute left-0 top-0 z-0 hidden h-full min-[1500px]:block">
             <img
               src={leftSidebar}
               alt=""
@@ -61,10 +61,10 @@ function About() {
               draggable="false"
               className="block h-full w-auto max-w-none select-none"
             />
-          </div>
+          </div> */}
 
           {/* RIGHT SIDEBAR — does not affect section height */}
-          <div className="pointer-events-none absolute right-0 top-0 z-0 hidden h-full min-[1500px]:block">
+          {/* <div className="pointer-events-none absolute right-0 top-0 z-0 hidden h-full min-[1500px]:block">
             <img
               src={rightSidebar}
               alt=""
@@ -72,7 +72,7 @@ function About() {
               draggable="false"
               className="block h-full w-auto max-w-none select-none"
             />
-          </div>
+          </div> */}
         </div>
       </section>
     </main>
