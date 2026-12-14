@@ -17,7 +17,7 @@ function AboutProfile() {
           font-bold
           uppercase
           leading-[2.0]
-          text-[#dedcc4]
+          text-[#dad5bf]
           -translate-y-0.75
 
           min-[1200px]:text-[clamp(7px,1cqw,18px)]

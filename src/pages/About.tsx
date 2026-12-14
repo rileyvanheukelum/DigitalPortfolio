@@ -7,7 +7,7 @@ import AboutCRT from '../components/ui/AboutCRT'
 
 function About() {
   return (
-    <main className="bg-[#dedcc4]">
+    <main className="bg-[#dad5bf]">
       <section className="w-full">
         {/* MOBILE / TABLET LAYOUT */}
         <div className="grid w-full grid-cols-1 gap-4 min-[1200px]:hidden">
@@ -34,7 +34,7 @@ function About() {
               items-start
               gap-[1.5%]
               self-start
-              bg-[#dedcc4]
+              bg-[#dad5bf]
               p-[1.2%]
               min-[1500px]:ml-[12.1%]
               min-[1500px]:mr-[12.1%]

@@ -390,7 +390,7 @@ function PortfolioCRT({
               font-paroxysm
               text-[clamp(8px,3.5cqw,20px)]
               leading-tight tracking-wide
-              text-[#dedcc4]
+              text-[#dad5bf]
             "
           >
             {title}
@@ -401,7 +401,7 @@ function PortfolioCRT({
               min-h-0 overflow-hidden
               font-rounded font-bold
               text-[clamp(7px,2.75cqw,15px)]
-              leading-[1.2] text-[#dedcc4]
+              leading-[1.2] text-[#dad5bf]
             "
           >
             {description}

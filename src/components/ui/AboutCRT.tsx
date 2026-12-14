@@ -22,7 +22,7 @@ function AboutCRT() {
           min-[1500px]:text-[clamp(8px,0.875cqw,20px)]
           font-bold
           leading-[1.25]
-          text-[#dedcc4]
+          text-[#dad5bf]
           text-justify
 
           min-[1200px]:left-[12%]

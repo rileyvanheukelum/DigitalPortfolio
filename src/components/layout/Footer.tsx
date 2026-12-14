@@ -63,7 +63,7 @@ function Footer() {
             text-[clamp(9px,2.2cqw,14px)]
             font-bold
             leading-none
-            text-[#dedcc4]
+            text-[#dad5bf]
             whitespace-nowrap
 
             min-[450px]:left-[10%]
@@ -111,8 +111,8 @@ function Footer() {
               justify-center
               rounded-[clamp(3px,0.7cqw,5px)]
               border
-              border-[#dedcc4]
-              bg-[#dedcc4]
+              border-[#dad5bf]
+              bg-[#dad5bf]
               text-[#302b27]
               transition-all
               duration-150
@@ -166,8 +166,8 @@ function Footer() {
               justify-center
               rounded-[clamp(3px,0.7cqw,5px)]
               border
-              border-[#dedcc4]
-              bg-[#dedcc4]
+              border-[#dad5bf]
+              bg-[#dad5bf]
               text-[#302b27]
               transition-all
               duration-150
@@ -216,8 +216,8 @@ function Footer() {
               justify-center
               rounded-[clamp(3px,0.7cqw,5px)]
               border
-              border-[#dedcc4]
-              bg-[#dedcc4]
+              border-[#dad5bf]
+              bg-[#dad5bf]
               text-[#302b27]
               transition-all
               duration-150

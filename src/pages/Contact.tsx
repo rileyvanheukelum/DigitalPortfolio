@@ -9,7 +9,7 @@ function Contact() {
   const [state, handleSubmit] = useForm('xdekppyv')
 
   return (
-    <main className="bg-[#dedcc4] pt-[2vh] pb-[2vh]">
+    <main className="bg-[#dad5bf] pt-[2vh] pb-[2vh]">
       {/* ==========================================================
           CONTACT MONITORS
           ========================================================== */}
@@ -62,7 +62,7 @@ function Contact() {
                   flex-col
                   px-[7%]
                   py-[6%]
-                  text-[#dedcc4]
+                  text-[#dad5bf]
                 "
               >
                 <p
@@ -101,7 +101,7 @@ function Contact() {
                     font-rounded
                     text-[clamp(8px,2.6cqw,30px)]
                     leading-[1.4]
-                    text-[#dedcc4]/75
+                    text-[#dad5bf]/75
 
                     min-[1024px]:text-[clamp(10px,2.7cqw,19px)]
                   "
@@ -622,7 +622,7 @@ function Contact() {
                       justify-center
                       px-[6%]
                       text-center
-                      text-[#dedcc4]
+                      text-[#dad5bf]
                     "
                   >
                     <div
@@ -654,7 +654,7 @@ function Contact() {
                         font-rounded
                         text-[clamp(10px,1.9cqw,16px)]
                         leading-relaxed
-                        text-[#dedcc4]/70
+                        text-[#dad5bf]/70
                       "
                     >
                       Thanks for reaching out. I'll get back to you as
@@ -672,7 +672,7 @@ function Contact() {
                       flex-col
                       px-[5%]
                       py-[4%]
-                      text-[#dedcc4]
+                      text-[#dad5bf]
                     "
                   >
                     {/* ----------------------------------------------
@@ -743,10 +743,10 @@ function Contact() {
                             px-[3%]
                             font-rounded
                             text-[clamp(9px,1.7cqw,14px)]
-                            text-[#dedcc4]
+                            text-[#dad5bf]
                             outline-none
                             placeholder:text-[#9c9989]/70
-                            focus:border-[#dedcc4]
+                            focus:border-[#dad5bf]
                             focus:bg-[#3b342f]
                           "
                         />
@@ -798,10 +798,10 @@ function Contact() {
                             px-[3%]
                             font-rounded
                             text-[clamp(9px,1.7cqw,14px)]
-                            text-[#dedcc4]
+                            text-[#dad5bf]
                             outline-none
                             placeholder:text-[#9c9989]/70
-                            focus:border-[#dedcc4]
+                            focus:border-[#dad5bf]
                             focus:bg-[#3b342f]
                           "
                         />
@@ -855,10 +855,10 @@ function Contact() {
                           px-[2%]
                           font-rounded
                           text-[clamp(9px,1.7cqw,14px)]
-                          text-[#dedcc4]
+                          text-[#dad5bf]
                           outline-none
                           placeholder:text-[#9c9989]/70
-                          focus:border-[#dedcc4]
+                          focus:border-[#dad5bf]
                           focus:bg-[#3b342f]
                         "
                       />
@@ -914,10 +914,10 @@ function Contact() {
                           font-rounded
                           text-[clamp(9px,1.7cqw,14px)]
                           leading-relaxed
-                          text-[#dedcc4]
+                          text-[#dad5bf]
                           outline-none
                           placeholder:text-[#9c9989]/70
-                          focus:border-[#dedcc4]
+                          focus:border-[#dad5bf]
                           focus:bg-[#3b342f]
                         "
                       />

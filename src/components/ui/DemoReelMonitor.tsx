@@ -32,7 +32,7 @@ function DemoReelMonitor({
         items-center
         justify-center
         overflow-hidden
-        bg-[#dedcc4]
+        bg-[#dad5bf]
         px-3
         py-1
         sm:px-5
@@ -287,7 +287,7 @@ function DemoReelMonitor({
                   text-[clamp(28px,5cqw,82px)]
                   leading-[0.9]
                   tracking-[-0.04em]
-                  text-[#dedcc4]
+                  text-[#dad5bf]
                   drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)]
                   transition-all
                   duration-1000
@@ -311,7 +311,7 @@ function DemoReelMonitor({
                   text-[clamp(11px,1.7cqw,28px)]
                   font-bold
                   tracking-[0.08em]
-                  text-[#dedcc4]
+                  text-[#dad5bf]
                   drop-shadow-[0_2px_3px_rgba(0,0,0,0.75)]
                   transition-all
                   duration-1000
@@ -543,7 +543,7 @@ function DemoReelMonitor({
                   text-[clamp(18px,8cqw,42px)]
                   leading-[0.9]
                   tracking-[-0.04em]
-                  text-[#dedcc4]
+                  text-[#dad5bf]
                   drop-shadow-[0_2px_4px_rgba(0,0,0,0.75)]
                   transition-all
                   duration-1000
@@ -566,7 +566,7 @@ function DemoReelMonitor({
                   text-[clamp(9px,4cqw,16px)]
                   font-bold
                   tracking-[0.08em]
-                  text-[#dedcc4]
+                  text-[#dad5bf]
                   drop-shadow-[0_2px_3px_rgba(0,0,0,0.75)]
                   transition-all
                   duration-1000

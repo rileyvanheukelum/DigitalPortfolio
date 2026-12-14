@@ -120,7 +120,7 @@ function WebDev() {
   const [expandedProject, setExpandedProject] = useState<string | null>(null)
 
   return (
-    <main className="min-w-0 bg-[#dedcc4] px-4 py-8 text-[#302b27] sm:px-6 sm:py-12 lg:px-10">
+    <main className="min-w-0 bg-[#dad5bf] px-4 py-8 text-[#302b27] sm:px-6 sm:py-12 lg:px-10">
       <div className="mx-auto w-full max-w-7xl">
         {/* Page heading */}
         <header className="mb-8 border-b-2 border-[#5c534b] pb-6 sm:mb-10">
@@ -157,7 +157,7 @@ function WebDev() {
                 text-xs
                 font-bold
                 tracking-wide
-                text-[#dedcc4]
+                text-[#dad5bf]
                 transition-colors
                 hover:bg-[#e3dfca]
                 focus-visible:outline-2
@@ -219,7 +219,7 @@ function WebDev() {
                 "
               >
                 {/* Card header */}
-                <div className="flex items-start justify-between gap-3 border-b border-[#b7b19a] bg-[#302b27] p-4 text-[#dedcc4] sm:p-5">
+                <div className="flex items-start justify-between gap-3 border-b border-[#b7b19a] bg-[#302b27] p-4 text-[#dad5bf] sm:p-5">
                   <div className="min-w-0">
                     <p className="mb-2 font-mono text-[10px] tracking-[0.16em] text-[#c0b69f] sm:text-xs">
                       PROJECT_{project.id}
@@ -230,7 +230,7 @@ function WebDev() {
                     </h2>
                   </div>
 
-                  <span className="shrink-0 border border-[#8c8174] px-2 py-1 font-mono text-[9px] leading-4 text-[#dedcc4] sm:text-[10px]">
+                  <span className="shrink-0 border border-[#8c8174] px-2 py-1 font-mono text-[9px] leading-4 text-[#dad5bf] sm:text-[10px]">
                     {project.id}
                   </span>
                 </div>
@@ -244,7 +244,7 @@ function WebDev() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View the ${project.name} GitHub repository`}
-                        className="block h-full w-full focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#dedcc4]"
+                        className="block h-full w-full focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#dad5bf]"
                       >
                         <img
                           src={project.screenshot.src}
@@ -295,7 +295,7 @@ function WebDev() {
                             bg-[#dad5bf]
                             px-3 py-2
                             font-mono text-[10px] font-bold
-                            tracking-wide text-[#dedcc4]
+                            tracking-wide text-[#dad5bf]
                             transition-colors
                             hover:bg-[#e3dfca]
                             focus-visible:outline-2
@@ -326,7 +326,7 @@ function WebDev() {
                             bg-[#dad5bf]
                             px-3 py-2
                             font-mono text-[10px] font-bold
-                            tracking-wide text-[#dedcc4]
+                            tracking-wide text-[#dad5bf]
                             transition-colors
                             hover:bg-[#e3dfca]
                             focus-visible:outline-2
