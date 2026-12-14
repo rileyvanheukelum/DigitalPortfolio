@@ -202,7 +202,7 @@ const designProjects: Project[] = [
   {
     title: 'Astral Journeys',
     description:
-      'A set of three images depicting traditional forms of a travel (trains, boats, and cars) trasposed impossiblely into an outer-space environment. These images were composited in Photoshop using primarily self photographed elements',
+      'A set of three images depicting traditional forms of a travel (trains, boats, and cars) trasposed impossiblly into an outer-space environment. These images were composited in Photoshop using primarily self photographed elements',
     media: projectPathImage('Quantum Engine.jpg'),
     type: 'image',
     alt: 'A train traveling out of a wormhole in space',
