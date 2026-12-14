@@ -275,7 +275,7 @@ function ProjectLightbox({
                 className="
                   border border-[#8c8174] bg-[#302b27]
                   px-4 py-2 font-mono text-[10px]
-                  tracking-[0.15em] text-[#dedcc4]
+                  tracking-[0.15em] text-[#dad5bf]
                   transition-colors hover:bg-[#51483f]
                 "
               >
@@ -288,9 +288,9 @@ function ProjectLightbox({
                 onClick={onClose}
                 className="
                   flex h-8 w-8 items-center justify-center
-                  rounded-full border border-[#dedcc4]
-                  bg-[#302b27] font-rounded text-sm
-                  text-[#dedcc4] transition-transform
+                  rounded-full border border-[#dad5bf]
+                  bg-[#302b27] font-rounded-bold text-sm
+                  text-[#dad5bf] transition-transform
                   hover:scale-105
                 "
                 aria-label="Close expanded project"
@@ -313,7 +313,7 @@ function ProjectLightbox({
               {/* Mobile top row: Counter and close button */}
               <div className="flex w-full items-center justify-between sm:contents">
                 {/* Project counter */}
-                <p className="whitespace-nowrap font-rounded text-[10px] text-[#8c8174] sm:col-start-1 sm:row-start-1 sm:justify-self-start sm:text-xs">
+                <p className="whitespace-nowrap font-rounded-bold text-[10px] text-[#8c8174] sm:col-start-1 sm:row-start-1 sm:justify-self-start sm:text-xs">
                   PROJECT {currentIndex + 1} / {projects.length}
                 </p>
 
@@ -323,9 +323,9 @@ function ProjectLightbox({
                   onClick={onClose}
                   className="
                     flex h-8 w-8 shrink-0 items-center justify-center
-                    rounded-full border border-[#dedcc4]
-                    bg-[#302b27] font-rounded text-sm
-                    text-[#dedcc4] transition-transform
+                    rounded-full border border-[#dad5bf]
+                    bg-[#302b27] font-rounded-bold text-sm
+                    text-[#dad5bf] transition-transform
                     hover:scale-105 sm:col-start-3 sm:row-start-1 sm:justify-self-end
                   "
                   aria-label="Close expanded project"
@@ -335,7 +335,7 @@ function ProjectLightbox({
               </div>
 
               {/* Project title */}
-              <h2 className="w-full text-center font-rounded text-base font-bold text-[#dedcc4] sm:col-start-2 sm:row-start-1 sm:w-auto sm:max-w-[600px] sm:text-xl">
+              <h2 className="w-full text-center font-rounded-bold text-base font-bold text-[#dad5bf] sm:col-start-2 sm:row-start-1 sm:w-auto sm:max-w-[600px] sm:text-xl">
                 {project.title}
               </h2>
             </div>
@@ -525,7 +525,7 @@ function ProjectLightbox({
             )}
 
             {/* Project description */}
-            <p className="w-full max-w-[850px] py-6 text-center font-rounded text-sm leading-6 text-[#bdb5a3] sm:text-base">
+            <p className="w-full max-w-[850px] py-6 text-center font-rounded-bold text-sm leading-6 text-[#bdb5a3] sm:text-base">
               {project.description}
             </p>
 
@@ -538,7 +538,7 @@ function ProjectLightbox({
                   setShowProcessPage(true)
                 }}
                 className="
-                  border border-[#dedcc4]
+                  border border-[#dad5bf]
                   bg-[#302b27] px-5 py-3
                   font-mono text-xs tracking-[0.15em]
                   text-[#dad5bf]

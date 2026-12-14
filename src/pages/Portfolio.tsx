@@ -440,7 +440,7 @@ function Portfolio() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#dedcc4]">
+    <main className="min-h-screen overflow-x-hidden bg-[#dad5bf]">
       <div className="mx-auto w-full max-w-[1800px] px-0 pt-8 md:px-10 lg:px-16">
         <div className="min-w-0 px-6 py-0 sm:px-10 lg:px-14">
 
@@ -478,7 +478,7 @@ function Portfolio() {
                   border border-[#8c8174] bg-[#e3dfca]
                   px-3 py-3 font-mono text-xs
                   transition-colors
-                  hover:bg-[#f0edda] hover:text-[#dedcc4]
+                  hover:bg-[#f0edda] hover:text-[#dad5bf]
                   focus-visible:outline-2 focus-visible:outline-offset-2
                   focus-visible:outline-[#302b27]
                 "
@@ -487,7 +487,7 @@ function Portfolio() {
                   <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 01
                   </span>
-                  <span className="font-rounded text-[14px]">MOTION GRAPHICS</span>
+                  <span className="font-rounded-bold text-[14px]">MOTION GRAPHICS</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>
@@ -499,7 +499,7 @@ function Portfolio() {
                   border border-[#8c8174] bg-[#e3dfca]
                   px-3 py-3 font-mono text-xs
                   transition-colors
-                  hover:bg-[#f0edda] hover:text-[#dedcc4]
+                  hover:bg-[#f0edda] hover:text-[#dad5bf]
                   focus-visible:outline-2 focus-visible:outline-offset-2
                   focus-visible:outline-[#302b27]
                 "
@@ -508,7 +508,7 @@ function Portfolio() {
                   <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 02
                   </span>
-                  <span className="font-rounded text-[14px]">DESIGN</span>
+                  <span className="font-rounded-bold text-[14px]">DESIGN</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>
@@ -520,7 +520,7 @@ function Portfolio() {
                   border border-[#8c8174] bg-[#e3dfca]
                   px-3 py-3 font-mono text-xs
                   transition-colors
-                  hover:bg-[#f0edda] hover:text-[#dedcc4]
+                  hover:bg-[#f0edda] hover:text-[#dad5bf]
                   focus-visible:outline-2 focus-visible:outline-offset-2
                   focus-visible:outline-[#302b27]
                 "
@@ -529,7 +529,7 @@ function Portfolio() {
                   <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 03
                   </span>
-                  <span className="font-rounded text-[14px]">SKETCHBOOK</span>
+                  <span className="font-rounded-bold text-[14px]">SKETCHBOOK</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>

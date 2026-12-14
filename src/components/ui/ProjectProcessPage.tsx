@@ -107,7 +107,7 @@ function ProcessImage({
           <span className="font-mono text-[10px] tracking-[0.2em] text-[#dad5bf]">
             IMAGE PLACEHOLDER
           </span>
-          <span className="font-rounded text-xs text-[#dad5bf]">
+          <span className="font-rounded-bold text-xs text-[#dad5bf]">
             {label}
           </span>
         </div>
@@ -134,7 +134,7 @@ function ProcessSectionBlock({
           {section.heading}
         </h3>
 
-        <p className="font-rounded text-sm leading-7 text-[#dad5bf] text-justify">
+        <p className="font-rounded-bold text-sm leading-7 text-[#dad5bf] text-justify">
           {section.text}
         </p>
       </div>
@@ -205,7 +205,7 @@ function ProjectProcessPage({
           Final Outcome
         </h3>
 
-        <p className="mb-8 font-rounded text-sm leading-7 text-[#dad5bf] text-justify">
+        <p className="mb-8 font-rounded-bold text-sm leading-7 text-[#dad5bf] text-justify">
           {processPage.wrapUp}
         </p>
 

@@ -101,7 +101,7 @@ function Home() {
   }, [])
 
   return (
-    <main className="flex flex-col bg-[#dedcc4]">
+    <main className="flex flex-col bg-[#dad5bf]">
 
       {/* ==========================================================
           DEMO REEL MONITOR
@@ -178,11 +178,11 @@ function Home() {
                 justify-center
                 rounded-full
                 border
-                border-[#dedcc4]
+                border-[#dad5bf]
                 bg-[#302b27]
-                font-rounded
+                font-rounded-bold
                 text-lg
-                text-[#dedcc4]
+                text-[#dad5bf]
                 transition-transform
                 hover:scale-105
               "

@@ -93,7 +93,7 @@ function RockerSwitch({
             className="
               mt-[clamp(2px,0.3cqw,5px)]
               whitespace-nowrap
-              font-rounded
+              font-rounded-bold
               text-[clamp(8px,1cqw,14px)]
               font-bold
               leading-none

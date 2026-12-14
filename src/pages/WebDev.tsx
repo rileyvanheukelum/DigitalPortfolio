@@ -120,7 +120,7 @@ function WebDev() {
   const [expandedProject, setExpandedProject] = useState<string | null>(null)
 
   return (
-    <main className="min-w-0 bg-[#dedcc4] px-4 py-8 text-[#302b27] sm:px-6 sm:py-12 lg:px-10">
+    <main className="min-w-0 bg-[#dad5bf] px-4 py-8 text-[#302b27] sm:px-6 sm:py-12 lg:px-10">
       <div className="mx-auto w-full max-w-7xl">
         {/* Page heading */}
         <header className="mb-8 border-b-2 border-[#5c534b] pb-6 sm:mb-10">
@@ -133,7 +133,7 @@ function WebDev() {
           </h1>
 
           <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-2xl text-sm leading-7 sm:text-base">
+            <p className="max-w-2xl text-sm leading-7 sm:text-base font-rounded">
               A collection of applications, interactive systems, and web
               experiences exploring the intersection of software engineering
               and interface design.
@@ -157,7 +157,7 @@ function WebDev() {
                 text-xs
                 font-bold
                 tracking-wide
-                text-[#dedcc4]
+                text-[#dad5bf]
                 transition-colors
                 hover:bg-[#e3dfca]
                 focus-visible:outline-2
@@ -176,12 +176,6 @@ function WebDev() {
 
               VIEW GITHUB PROFILE ↗
             </a>
-{/* 
-            <p className="shrink-0 font-mono text-xs leading-5 text-[#756a5d]">
-              PROJECTS: {String(projects.length).padStart(2, '0')}
-              <br />
-              FOCUS: ENGINEERING + DESIGN
-            </p> */}
           </div>
         </header>
 
@@ -219,7 +213,7 @@ function WebDev() {
                 "
               >
                 {/* Card header */}
-                <div className="flex items-start justify-between gap-3 border-b border-[#b7b19a] bg-[#302b27] p-4 text-[#dedcc4] sm:p-5">
+                <div className="flex items-start justify-between gap-3 border-b border-[#b7b19a] bg-[#302b27] p-4 text-[#dad5bf] sm:p-5">
                   <div className="min-w-0">
                     <p className="mb-2 font-mono text-[10px] tracking-[0.16em] text-[#c0b69f] sm:text-xs">
                       PROJECT_{project.id}
@@ -230,7 +224,7 @@ function WebDev() {
                     </h2>
                   </div>
 
-                  <span className="shrink-0 border border-[#8c8174] px-2 py-1 font-mono text-[9px] leading-4 text-[#dedcc4] sm:text-[10px]">
+                  <span className="shrink-0 border border-[#8c8174] px-2 py-1 font-mono text-[9px] leading-4 text-[#dad5bf] sm:text-[10px]">
                     {project.id}
                   </span>
                 </div>
@@ -244,7 +238,7 @@ function WebDev() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`View the ${project.name} GitHub repository`}
-                        className="block h-full w-full focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#dedcc4]"
+                        className="block h-full w-full focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#dad5bf]"
                       >
                         <img
                           src={project.screenshot.src}
@@ -276,7 +270,7 @@ function WebDev() {
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#b7b19a] bg-[#e3dfca] px-4 py-3 sm:px-5">
                   {/* Status */}
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="text-xs font-bold tracking-wide text-[#302b27]">
+                    <span className="text-xs font-rounded-bold tracking-wide text-[#302b27]">
                       {project.status}
                     </span>
                   </div>
@@ -295,7 +289,7 @@ function WebDev() {
                             bg-[#dad5bf]
                             px-3 py-2
                             font-mono text-[10px] font-bold
-                            tracking-wide text-[#dedcc4]
+                            tracking-wide text-[#dad5bf]
                             transition-colors
                             hover:bg-[#e3dfca]
                             focus-visible:outline-2
@@ -326,7 +320,7 @@ function WebDev() {
                             bg-[#dad5bf]
                             px-3 py-2
                             font-mono text-[10px] font-bold
-                            tracking-wide text-[#dedcc4]
+                            tracking-wide text-[#dad5bf]
                             transition-colors
                             hover:bg-[#e3dfca]
                             focus-visible:outline-2
@@ -347,7 +341,7 @@ function WebDev() {
                       {project.category}
                     </p>
 
-                    <p className="text-sm leading-6 sm:text-base sm:leading-7">
+                    <p className="font-rounded text-sm leading-6 sm:text-base sm:leading-7">
                       {project.summary}
                     </p>
                   </div>
@@ -370,7 +364,7 @@ function WebDev() {
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs italic text-[#756a5d]">
+                      <p className="font-rounded text-xs italic text-[#756a5d]">
                         Stack details to be added.
                       </p>
                     )}
@@ -402,7 +396,7 @@ function WebDev() {
                           <h3 className="mb-1 font-mono text-[10px] font-bold tracking-wide">
                             ENGINEERING
                           </h3>
-                          <p className="text-sm leading-6 text-[#51483f]">
+                          <p className="font-rounded text-sm leading-6 text-[#51483f]">
                             {project.engineeringFocus}
                           </p>
                         </div>
@@ -411,7 +405,7 @@ function WebDev() {
                           <h3 className="mb-1 font-mono text-[10px] font-bold tracking-wide">
                             CHALLENGE
                           </h3>
-                          <p className="text-sm leading-6 text-[#51483f]">
+                          <p className="font-rounded text-sm leading-6 text-[#51483f]">
                             {project.challenge}
                           </p>
                         </div>

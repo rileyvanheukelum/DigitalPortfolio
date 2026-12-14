@@ -149,7 +149,7 @@ function Header() {
                 text-[clamp(20px,4.5cqw,48px)]
                 leading-[0.9]
                 tracking-[-0.04em]
-                text-[#dedcc4]
+                text-[#dad5bf]
               "
             >
               Riley
@@ -162,7 +162,7 @@ function Header() {
                 text-[clamp(20px,4.5cqw,48px)]
                 leading-[0.9]
                 tracking-[-0.04em]
-                text-[#dedcc4]
+                text-[#dad5bf]
               "
             >
               Van Heukelum
@@ -182,7 +182,7 @@ function Header() {
             rounded-[clamp(5px,1.5cqw,11px)]
             border
             border-[#d8d5bd]
-            bg-[#dedcc4]
+            bg-[#dad5bf]
             px-[clamp(8px,2.5cqw,30px)]
             py-[clamp(7px,1.5cqw,15px)]
             shadow-[0_2px_5px_rgba(0,0,0,0.35)]

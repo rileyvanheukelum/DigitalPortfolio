@@ -16,9 +16,27 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Arial Rounded MT Regular";
+  src: url("./assets/fonts/Arial Rounded MT Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Consolas";
+  src: url("./assets/fonts/Consolas.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-paroxysm: "PumpOpti Medium", sans-serif;
-  --font-rounded: "Arial Rounded MT Bold", Arial, sans-serif;
+  --font-rounded: "Arial Rounded MT Regular", Arial, sans-serif;
+  --font-rounded-bold: "Arial Rounded MT Bold", Arial, sans-serif;
+  --font-mono: "Consolas", monospace;
 }
 
 :root {

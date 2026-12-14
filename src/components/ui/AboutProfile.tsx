@@ -12,12 +12,12 @@ function AboutProfile() {
           flex
           flex-col
           justify-center
-          font-rounded
+          font-rounded-bold
           text-[clamp(9px,3.0cqw,35px)]
           font-bold
           uppercase
           leading-[2.0]
-          text-[#dedcc4]
+          text-[#dad5bf]
           -translate-y-0.75
 
           min-[1200px]:text-[clamp(7px,1cqw,18px)]
