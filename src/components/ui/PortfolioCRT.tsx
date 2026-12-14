@@ -399,7 +399,7 @@ function PortfolioCRT({
           <p
             className="
               min-h-0 overflow-hidden
-              font-rounded font-bold
+              font-rounded-bold
               text-[clamp(7px,2.75cqw,15px)]
               leading-[1.2] text-[#dad5bf]
             "

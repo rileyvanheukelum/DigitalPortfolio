@@ -67,7 +67,7 @@ function Contact() {
               >
                 <p
                   className="
-                    font-rounded
+                    font-rounded-bold
                     text-[clamp(10px,2.8cqw,17px)]
                     font-bold
                     uppercase
@@ -98,7 +98,7 @@ function Contact() {
                   className="
                     mt-[5%]
                     max-w-[100%]
-                    font-rounded
+                    font-rounded-bold
                     text-[clamp(8px,2.6cqw,30px)]
                     leading-[1.4]
                     text-[#dad5bf]/75
@@ -246,7 +246,7 @@ function Contact() {
                         justify-center
                         gap-[3%]
                         pb-[4%]
-                        font-rounded
+                        font-rounded-bold
                         text-[clamp(10px,2vw,17px)]
                         font-bold
                         uppercase
@@ -449,7 +449,7 @@ function Contact() {
                         justify-center
                         gap-[3%]
                         pb-[4%]
-                        font-rounded
+                        font-rounded-bold
                         text-[clamp(10px,2vw,17px)]
                         font-bold
                         uppercase
@@ -651,7 +651,7 @@ function Contact() {
                       className="
                         mt-[4%]
                         max-w-[70%]
-                        font-rounded
+                        font-rounded-bold
                         text-[clamp(10px,1.9cqw,16px)]
                         leading-relaxed
                         text-[#dad5bf]/70
@@ -681,7 +681,7 @@ function Contact() {
                     <div className="mb-[2.5%]">
                       <p
                         className="
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(8px,1.6cqw,13px)]
                           font-bold
                           uppercase
@@ -716,7 +716,7 @@ function Contact() {
                           className="
                             mb-[1.5%]
                             block
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(8px,1.5cqw,12px)]
                             font-bold
                             uppercase
@@ -741,7 +741,7 @@ function Contact() {
                             border-[#9c9989]
                             bg-[#302b27]
                             px-[3%]
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(9px,1.7cqw,14px)]
                             text-[#dad5bf]
                             outline-none
@@ -757,7 +757,7 @@ function Contact() {
                           errors={state.errors}
                           className="
                             mt-1
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(7px,1.2cqw,10px)]
                             text-[#d59a8f]
                           "
@@ -771,7 +771,7 @@ function Contact() {
                           className="
                             mb-[1.5%]
                             block
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(8px,1.5cqw,12px)]
                             font-bold
                             uppercase
@@ -796,7 +796,7 @@ function Contact() {
                             border-[#9c9989]
                             bg-[#302b27]
                             px-[3%]
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(9px,1.7cqw,14px)]
                             text-[#dad5bf]
                             outline-none
@@ -812,7 +812,7 @@ function Contact() {
                           errors={state.errors}
                           className="
                             mt-1
-                            font-rounded
+                            font-rounded-bold
                             text-[clamp(7px,1.2cqw,10px)]
                             text-[#d59a8f]
                           "
@@ -829,7 +829,7 @@ function Contact() {
                         className="
                           mb-[1.5%]
                           block
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(8px,1.5cqw,12px)]
                           font-bold
                           uppercase
@@ -853,7 +853,7 @@ function Contact() {
                           border-[#9c9989]
                           bg-[#302b27]
                           px-[2%]
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(9px,1.7cqw,14px)]
                           text-[#dad5bf]
                           outline-none
@@ -869,7 +869,7 @@ function Contact() {
                         errors={state.errors}
                         className="
                           mt-1
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(7px,1.2cqw,10px)]
                           text-[#d59a8f]
                         "
@@ -885,7 +885,7 @@ function Contact() {
                         className="
                           mb-[1.5%]
                           block
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(8px,1.5cqw,12px)]
                           font-bold
                           uppercase
@@ -911,7 +911,7 @@ function Contact() {
                           bg-[#302b27]
                           px-[2%]
                           py-[2%]
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(9px,1.7cqw,14px)]
                           leading-relaxed
                           text-[#dad5bf]
@@ -928,7 +928,7 @@ function Contact() {
                         errors={state.errors}
                         className="
                           mt-1
-                          font-rounded
+                          font-rounded-bold
                           text-[clamp(7px,1.2cqw,10px)]
                           text-[#d59a8f]
                         "
@@ -945,7 +945,7 @@ function Contact() {
                         bottom-[4%]
                         right-[5%]
                         max-w-[42%]
-                        font-rounded
+                        font-rounded-bold
                         text-right
                         text-[clamp(7px,1.2cqw,10px)]
                         leading-tight
@@ -1076,7 +1076,7 @@ function Contact() {
                         items-center
                         justify-center
                         pb-[4%]
-                        font-rounded
+                        font-rounded-bold
                         text-[clamp(9px,1.8cqw,15px)]
                         font-bold
                         uppercase

@@ -487,7 +487,7 @@ function Portfolio() {
                   <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 01
                   </span>
-                  <span className="font-rounded text-[14px]">MOTION GRAPHICS</span>
+                  <span className="font-rounded-bold text-[14px]">MOTION GRAPHICS</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>
@@ -508,7 +508,7 @@ function Portfolio() {
                   <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 02
                   </span>
-                  <span className="font-rounded text-[14px]">DESIGN</span>
+                  <span className="font-rounded-bold text-[14px]">DESIGN</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>
@@ -529,7 +529,7 @@ function Portfolio() {
                   <span className="mb-1 block text-[12px] text-[#756a5d] group-hover:text-[#c0b69f]">
                     DIRECTORY / 03
                   </span>
-                  <span className="font-rounded text-[14px]">SKETCHBOOK</span>
+                  <span className="font-rounded-bold text-[14px]">SKETCHBOOK</span>
                 </span>
                 <span aria-hidden="true">↘</span>
               </a>

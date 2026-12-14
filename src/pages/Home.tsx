@@ -180,7 +180,7 @@ function Home() {
                 border
                 border-[#dad5bf]
                 bg-[#302b27]
-                font-rounded
+                font-rounded-bold
                 text-lg
                 text-[#dad5bf]
                 transition-transform

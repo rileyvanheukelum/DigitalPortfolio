@@ -59,7 +59,7 @@ function Footer() {
             z-10
             -translate-y-1/2
 
-            font-rounded
+            font-rounded-bold
             text-[clamp(9px,2.2cqw,14px)]
             font-bold
             leading-none

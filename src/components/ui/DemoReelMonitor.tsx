@@ -307,7 +307,7 @@ function DemoReelMonitor({
               <span
                 className={`
                   mt-[clamp(6px,1cqw,16px)]
-                  font-rounded
+                  font-rounded-bold
                   text-[clamp(11px,1.7cqw,28px)]
                   font-bold
                   tracking-[0.08em]
@@ -562,7 +562,7 @@ function DemoReelMonitor({
               <span
                 className={`
                   mt-[clamp(4px,1cqw,8px)]
-                  font-rounded
+                  font-rounded-bold
                   text-[clamp(9px,4cqw,16px)]
                   font-bold
                   tracking-[0.08em]
