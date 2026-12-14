@@ -340,7 +340,7 @@ function ProjectLightbox({
               </h2>
             </div>
 
-            {/* Single media item: preserve the original display */}
+            {/* Single media item */}
             {mediaItems.length === 1 && (
               <div className="flex w-full items-center justify-center">
                 {mediaItems[0].type === 'image' ? (
@@ -354,6 +354,9 @@ function ProjectLightbox({
                     <img
                       src={mediaItems[0].media}
                       alt={mediaItems[0].alt}
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
                       onClick={(event) => toggleImageZoom(0, event)}
                       className={`
                         max-h-[55vh] max-w-full object-contain
@@ -369,7 +372,9 @@ function ProjectLightbox({
                   </div>
                 ) : (
                   <video
+                    key={mediaItems[0].media}
                     src={mediaItems[0].media}
+                    poster={mediaItems[0].thumbnail}
                     controls
                     autoPlay
                     playsInline
@@ -417,6 +422,7 @@ function ProjectLightbox({
                               src={item.media}
                               alt={item.alt}
                               loading="lazy"
+                              decoding="async"
                               onClick={(event) => toggleImageZoom(index, event)}
                               className={`
                                 max-h-[50vh] max-w-full object-contain
@@ -463,6 +469,7 @@ function ProjectLightbox({
                                 src={item.thumbnail}
                                 alt={`Preview: ${item.alt}`}
                                 loading="lazy"
+                                decoding="async"
                                 className="
                                   h-full w-full object-contain
                                   transition-transform duration-300

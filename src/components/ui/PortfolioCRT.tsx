@@ -237,9 +237,9 @@ function PortfolioCRT({
                 "
               >
                 <img
-                  src={type === 'image' ? media : thumbnail}
+                  src={thumbnail ?? media}
                   alt=""
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   className="
                     absolute inset-0 h-full w-full
@@ -281,7 +281,7 @@ function PortfolioCRT({
                     muted
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     onPlaying={() => setIsPlaying(true)}
                     onPause={() => setIsPlaying(false)}
                     onError={() => setIsPlaying(false)}

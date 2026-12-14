@@ -10,18 +10,18 @@ import {
 interface DemoReelMonitorProps {
   videoRef: RefObject<HTMLVideoElement | null>
   demoReel: string
+  isMobile: boolean
   showIntro: boolean
   introLoaded: boolean
-  isPlaying: boolean
   onScreenClick: () => void
 }
 
 function DemoReelMonitor({
   videoRef,
   demoReel,
+  isMobile,
   showIntro,
   introLoaded,
-  isPlaying,
   onScreenClick,
 }: DemoReelMonitorProps) {
   return (
@@ -231,26 +231,28 @@ function DemoReelMonitor({
           >
             {/* VIDEO */}
 
-            <video
-              ref={videoRef}
-              src={demoReel}
-              muted
-              loop
-              autoPlay
-              playsInline
-              preload="auto"
-              onClick={onScreenClick}
-              className="
-                absolute
-                inset-0
-                block
-                h-full
-                w-full
-                cursor-pointer
-                object-cover
-              "
-              aria-label="Riley Van Heukelum demo reel"
-            />
+            {!isMobile && (
+              <video
+                ref={videoRef}
+                src={demoReel}
+                muted
+                loop
+                autoPlay
+                playsInline
+                preload="metadata"
+                onClick={onScreenClick}
+                className="
+                  absolute
+                  inset-0
+                  block
+                  h-full
+                  w-full
+                  cursor-pointer
+                  object-cover
+                "
+                aria-label="Riley Van Heukelum demo reel"
+              />
+            )}
 
             {/* INTRO OVERLAY */}
 
@@ -330,7 +332,7 @@ function DemoReelMonitor({
 
             {/* PLAYING INDICATOR */}
 
-            {!isPlaying && !showIntro && (
+            {!showIntro && (
               <div
                 className="
                   pointer-events-none
@@ -487,26 +489,28 @@ function DemoReelMonitor({
           >
             {/* VIDEO */}
 
-            <video
-              ref={videoRef}
-              src={demoReel}
-              muted
-              loop
-              autoPlay
-              playsInline
-              preload="auto"
-              onClick={onScreenClick}
-              className="
-                absolute
-                inset-0
-                block
-                h-full
-                w-full
-                cursor-pointer
-                object-cover
-              "
-              aria-label="Riley Van Heukelum demo reel"
-            />
+            {isMobile && (
+              <video
+                ref={videoRef}
+                src={demoReel}
+                muted
+                loop
+                autoPlay
+                playsInline
+                preload="metadata"
+                onClick={onScreenClick}
+                className="
+                  absolute
+                  inset-0
+                  block
+                  h-full
+                  w-full
+                  cursor-pointer
+                  object-cover
+                "
+                aria-label="Riley Van Heukelum demo reel"
+              />
+            )}
 
             {/* INTRO OVERLAY */}
 

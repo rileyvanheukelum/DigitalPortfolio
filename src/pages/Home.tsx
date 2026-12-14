@@ -4,23 +4,44 @@ import DemoReelMonitor from '../components/ui/DemoReelMonitor'
 function Home() {
   const [showIntro, setShowIntro] = useState(true)
   const [showLightbox, setShowLightbox] = useState(false)
-  const [isPlaying] = useState(false)
   const [introLoaded, setIntroLoaded] = useState(false)
-
   const videoRef = useRef<HTMLVideoElement>(null)
 
-  const demoReel = `${import.meta.env.BASE_URL}media/videos/reel/DemoReel_2026_v1.mp4`
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia('(max-width: 1023px)').matches
+  )
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 1023px)')
+
+    const handleChange = (event: MediaQueryListEvent) => {
+      setIsMobile(event.matches)
+    }
+
+    mediaQuery.addEventListener('change', handleChange)
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange)
+    }
+  }, [])
+
+  const demoReel = isMobile
+    ? `${import.meta.env.BASE_URL}media/videos/reel/DemoReel_2026_v2_Low.mp4`
+    : `${import.meta.env.BASE_URL}media/videos/reel/DemoReel_2026_v2_Mid.mp4`
 
   useEffect(() => {
     const video = videoRef.current
 
     if (!video) return
 
+    video.load()
+
     video.play().catch(() => {
       // Autoplay may be blocked by the browser.
-      // The user can still start the video by clicking.
     })
+  }, [demoReel])
 
+  useEffect(() => {
     const timer = window.setTimeout(() => {
       setIntroLoaded(true)
     }, 100)
@@ -28,14 +49,6 @@ function Home() {
     return () => window.clearTimeout(timer)
   }, [])
 
-  // const handleScreenClick = () => {
-  //   if (showIntro) {
-  //     setShowIntro(false)
-  //     return
-  //   }
-
-  //   setShowLightbox(true)
-  // }
   const handleScreenClick = () => {
     if (showIntro) {
       setShowIntro(false)
@@ -47,58 +60,6 @@ function Home() {
   const handleCloseLightbox = () => {
     setShowLightbox(false)
   }
-
-  useEffect(() => {
-    // Avoid aggressive preloading on connections where bandwidth
-    // may be limited.
-    const connection = (
-      navigator as Navigator & {
-        connection?: {
-          saveData?: boolean
-          effectiveType?: string
-        }
-      }
-    ).connection
-
-    if (
-      connection?.saveData ||
-      connection?.effectiveType === 'slow-2g' ||
-      connection?.effectiveType === '2g'
-    ) {
-      return
-    }
-
-    let cancelled = false
-
-    const preload = () => {
-      if (cancelled) return
-
-      import('./Portfolio').then(({ preloadPortfolioMedia }) => {
-        if (!cancelled) {
-          preloadPortfolioMedia()
-        }
-      })
-    }
-
-    // Wait until the browser has some idle time.
-    if ('requestIdleCallback' in window) {
-      const idleId = window.requestIdleCallback(preload, {
-        timeout: 4000,
-      })
-
-      return () => {
-        cancelled = true
-        window.cancelIdleCallback(idleId)
-      }
-    }
-
-    const timeoutId = setTimeout(preload, 2000)
-
-    return () => {
-      cancelled = true
-      clearTimeout(timeoutId)
-    }
-  }, [])
 
   return (
     <main className="flex flex-col bg-[#dedcc4]">
@@ -115,9 +76,9 @@ function Home() {
       <DemoReelMonitor
         videoRef={videoRef}
         demoReel={demoReel}
+        isMobile={isMobile}
         showIntro={showIntro}
         introLoaded={introLoaded}
-        isPlaying={isPlaying}
         onScreenClick={handleScreenClick}
       />
 
