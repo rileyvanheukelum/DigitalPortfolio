@@ -197,6 +197,27 @@ const designProjects: Project[] = [
     thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Paranoia.jpg`,
   },
   {
+    title: 'Astral Journeys',
+    description:
+      'A set of three images depicting traditional forms of a travel (trains, boats, and cars) trasposed impossiblely into an outer-space environment. These images were composited in Photoshop using primarily self photographed elements',
+    media: projectPathImage('Quantum Engine.jpg'),
+    type: 'image',
+    alt: 'A train traveling out of a wormhole in space',
+    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Quantum Engine.jpg`,
+    additionalMedia: [
+      {
+        media: projectPathImage('Cosmic Harbor.jpg'),
+        type: 'image',
+        alt: 'A boat flying away from a cosmic harbor in space',
+      },
+      {
+        media: projectPathImage('Astral Roadway.jpg'),
+        type: 'image',
+        alt: 'An impossibly long space road bridging the gap between two planets',
+      },
+    ],
+  },
+  {
     title: 'Ray-Ban Meta Glasses Advertisement',
     description: 'A fake advertisement for Meta-Ray Ban AI glasses, critiquing the threat to privacy that they represent. This project was creating in Photoshop in collaboration with James Adenuga.',
     media: projectPathImage('MetaRayban.jpg'),
@@ -228,27 +249,27 @@ const designProjects: Project[] = [
     alt: 'Polaroid Illustration',
     thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/Polaroid Illustration.png`,
   },
-  {
-    title: 'AEE Warning Posters',
-    description:
-      'A set of three analog horror inspired warning posters featuring an NES controller, a kitchen pan, and an office desk. Each poster combines 3D models styled with toon shaders and 2D graphic elements to create a cohesive visual series.',
-    media: projectPathImage('AAE Warning 1.jpg'),
-    type: 'image',
-    alt: 'AEE Warning Poster 1 featuring an NES controller',
-    thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/AAE Warning 1.jpg`,
-    additionalMedia: [
-      {
-        media: projectPathImage('AAE Warning 2.jpg'),
-        type: 'image',
-        alt: 'AEE Warning Poster 2 featuring a kitchen pan',
-      },
-      {
-        media: projectPathImage('AAE Warning 3.jpg'),
-        type: 'image',
-        alt: 'AEE Warning Poster 3 featuring an office desk',
-      },
-    ],
-  }
+  // {
+  //   title: 'AEE Warning Posters',
+  //   description:
+  //     'A set of three analog horror inspired warning posters featuring an NES controller, a kitchen pan, and an office desk. Each poster combines 3D models styled with toon shaders and 2D graphic elements to create a cohesive visual series.',
+  //   media: projectPathImage('AAE Warning 1.jpg'),
+  //   type: 'image',
+  //   alt: 'AEE Warning Poster 1 featuring an NES controller',
+  //   thumbnail: `${import.meta.env.BASE_URL}media/thumbnails/AAE Warning 1.jpg`,
+  //   additionalMedia: [
+  //     {
+  //       media: projectPathImage('AAE Warning 2.jpg'),
+  //       type: 'image',
+  //       alt: 'AEE Warning Poster 2 featuring a kitchen pan',
+  //     },
+  //     {
+  //       media: projectPathImage('AAE Warning 3.jpg'),
+  //       type: 'image',
+  //       alt: 'AEE Warning Poster 3 featuring an office desk',
+  //     },
+  //   ],
+  // }
 ]
 
 const sketchbookProjects: Project[] = [
