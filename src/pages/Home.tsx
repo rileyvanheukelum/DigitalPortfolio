@@ -48,6 +48,58 @@ function Home() {
     setShowLightbox(false)
   }
 
+  useEffect(() => {
+    // Avoid aggressive preloading on connections where bandwidth
+    // may be limited.
+    const connection = (
+      navigator as Navigator & {
+        connection?: {
+          saveData?: boolean
+          effectiveType?: string
+        }
+      }
+    ).connection
+
+    if (
+      connection?.saveData ||
+      connection?.effectiveType === 'slow-2g' ||
+      connection?.effectiveType === '2g'
+    ) {
+      return
+    }
+
+    let cancelled = false
+
+    const preload = () => {
+      if (cancelled) return
+
+      import('./Portfolio').then(({ preloadPortfolioMedia }) => {
+        if (!cancelled) {
+          preloadPortfolioMedia()
+        }
+      })
+    }
+
+    // Wait until the browser has some idle time.
+    if ('requestIdleCallback' in window) {
+      const idleId = window.requestIdleCallback(preload, {
+        timeout: 4000,
+      })
+
+      return () => {
+        cancelled = true
+        window.cancelIdleCallback(idleId)
+      }
+    }
+
+    const timeoutId = setTimeout(preload, 2000)
+
+    return () => {
+      cancelled = true
+      clearTimeout(timeoutId)
+    }
+  }, [])
+
   return (
     <main className="flex flex-col bg-[#dedcc4]">
 
