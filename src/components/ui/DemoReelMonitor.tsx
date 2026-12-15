@@ -441,26 +441,32 @@ function DemoReelMonitor({
               />
             </div>
 
-
             {/* TOP DIALS */}
-
             <div
               className="
                 flex
                 h-full
-                w-[49%]
+                w-[46%]
                 items-center
                 justify-between
               "
             >
               <MonitorDial
                 label="Mobile upper dial 1"
-                className="aspect-square w-[50%] shrink-0"
+                className="
+                  !w-[40%]
+                  !max-w-none
+                  shrink-0
+                "
               />
 
               <MonitorDial
                 label="Mobile upper dial 2"
-                className="aspect-square w-[50%] shrink-0"
+                className="
+                  !w-[40%]
+                  !max-w-none
+                  shrink-0
+                "
               />
             </div>
           </div>

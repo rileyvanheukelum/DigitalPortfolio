@@ -1,9 +1,11 @@
 import crtFrame from '../../assets/About Me CRT TV.svg'
 import crtFrameMobile from '../../assets/About Me CRT TV Mobile.svg'
+import AboutMonitorControls from '../ui/AboutMonitorControls'
 
 function AboutCRT() {
   return (
     <div className="relative w-full min-w-0 container-type:inline-size">
+
       {/* SCREEN CONTENT */}
       <div
         className="
@@ -91,6 +93,10 @@ function AboutCRT() {
         className="relative z-10 hidden h-auto w-full select-none min-[1200px]:block"
         draggable="false"
       />
+
+      {/* PHYSICAL MONITOR CONTROLS */}
+      <AboutMonitorControls className="hidden min-[1200px]:flex" />
+
     </div>
   )
 }

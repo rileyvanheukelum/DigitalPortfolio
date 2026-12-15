@@ -78,11 +78,13 @@ export function MonitorLongButton({
 interface MonitorRockerProps {
   label: string
   className?: string
+  style?: React.CSSProperties
 }
 
 export function MonitorRocker({
   label,
   className = '',
+  style,
 }: MonitorRockerProps) {
   const [isOn, setIsOn] = useState(false)
 
@@ -92,6 +94,7 @@ export function MonitorRocker({
       aria-label={label}
       aria-pressed={isOn}
       onClick={() => setIsOn((previous) => !previous)}
+      style={style}
       className={`relative block overflow-hidden ${className}`}
     >
       <img
