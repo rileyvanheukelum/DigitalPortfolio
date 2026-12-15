@@ -13,9 +13,9 @@ function About() {
         <div className="grid w-full grid-cols-1 gap-4 min-[1200px]:hidden">
           <div className="min-w-0">
             <div className="grid grid-cols-1 gap-4 p-3 sm:p-4">
-              <AboutCRT />
               <AboutSelfPortrait />
-              <AboutProfile />
+              <AboutCRT />
+              {/* <AboutProfile /> */}
             </div>
           </div>
         </div>

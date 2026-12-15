@@ -1,10 +1,11 @@
 import selfPortraitFrame from '../../assets/About Me Self Portrait.svg'
 import selfPortraitFrameMobile from '../../assets/About Me Self Portrait Mobile.svg'
 import selfPortraitPhoto from '../../assets/Riley Van Heukelum (Reduced).webp'
+import AboutMonitorControls from '../ui/AboutMonitorControls'
 
 function AboutSelfPortrait() {
   return (
-    <div className="relative w-full">
+    <div className="relative w-full min-w-0 container-type:inline-size">
       {/* Portrait photograph */}
       <div
         className="
@@ -63,6 +64,9 @@ function AboutSelfPortrait() {
         "
         draggable="false"
       />
+
+      {/* PHYSICAL MONITOR CONTROLS */}
+      <AboutMonitorControls className="flex min-[1200px]:hidden" />
     </div>
   )
 }
